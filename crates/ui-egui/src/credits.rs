@@ -81,7 +81,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>) 
             let commit = commit.filter(|value| !value.is_empty()).unwrap_or("unavailable");
             (
                 crate::os_window::name_for(identity).to_string(),
-                "A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.".to_string(),
+                "A free, open-source word processor written from scratch in Rust.\nADD Individual Solutions Ltd's version of WordCraft by the ArtCraft team.".to_string(),
                 format!("{version}\nCommit: {commit}"),
             )
         }
@@ -91,7 +91,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>) 
             let version = crate::i18n::fmt(tl!("{version} ({build})"), &[("version", env!("CARGO_PKG_VERSION")), ("build", build)]);
             (
                 tl!("ADD Writer").to_string(),
-                tl!("A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.")
+                tl!("A free, open-source word processor written from scratch in Rust.\nADD Individual Solutions Ltd's version of WordCraft by the ArtCraft team.")
                     .to_string(),
                 version.to_string(),
             )
@@ -131,8 +131,8 @@ pub(crate) fn about(tab: AboutTab) -> HostedAbout {
     HostedAbout::new(about_info(), credits()).app_tab(language_data_tab()).tab(tab).layout(AboutLayout::Listed)
 }
 
-/// A Nightly window's About names its channel, keeps the full feed version and commit, invents
-/// nothing when the commit is missing, and adds the report link the stable About does not have.
+/// A Nightly window's About names its channel, keeps the full feed version and commit, and invents
+/// nothing when the commit is missing. Both Abouts offer the report link in this fork.
 #[cfg(test)]
 mod nightly_about_tests {
     use crate::os_window::LaunchIdentity;
@@ -157,11 +157,13 @@ mod nightly_about_tests {
     }
 
     #[test]
-    fn only_the_nightly_about_offers_the_report_link_and_the_stable_name_is_unchanged() {
-        let nightly = super::about_info_for(LaunchIdentity::NightlyV1, Some(COMMIT));
-        assert!(nightly.links.iter().any(|link| link.url == "https://github.com/DanielPierre2023/add-writer/issues"));
-        let stable = super::about_info_for(LaunchIdentity::Stable, Some(COMMIT));
-        assert!(!stable.links.iter().any(|link| link.url == "https://github.com/DanielPierre2023/add-writer/issues"));
+    fn both_abouts_offer_the_report_link_and_the_stable_name_is_unchanged() {
+        // Upstream only the Nightly About had it; with the community links gone, this fork's
+        // stable About links the issue tracker too.
+        for identity in [LaunchIdentity::NightlyV1, LaunchIdentity::Stable] {
+            let info = super::about_info_for(identity, Some(COMMIT));
+            assert!(info.links.iter().any(|link| link.url == "https://github.com/DanielPierre2023/add-writer/issues"), "{identity:?}");
+        }
         let (name, _, _) = super::about_text(LaunchIdentity::Stable, Some(COMMIT));
         assert_eq!(name, "ADD Writer");
     }

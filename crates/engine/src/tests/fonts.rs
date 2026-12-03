@@ -274,7 +274,7 @@ fn a_font_only_a_style_names_is_not_reported_missing() {
 fn missing_fonts_are_what_layout_drew_in_shown_text() {
     let mut doc = doc_of(vec![
         para_in("one", "AddWriter Nowhere Face"),
-        para_in("two", "add-writer nowhere face"),
+        para_in("two", "addwriter nowhere face"),
         para_in("three", "JetBrains Mono"),
         // Spaces, a picture's placeholder and zero-width characters show no font.
         para_in(" \u{FFFC}\t\u{200B}\u{FEFF}\u{FE0F}\u{3164}\u{034F}", "AddWriter Blank Face"),
