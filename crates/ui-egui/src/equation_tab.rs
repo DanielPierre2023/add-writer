@@ -4,6 +4,8 @@
 //! limits and logs, operators, matrices). Tiles and button pictures are rendered by the math
 //! engine itself.
 
+use add_writer_doc::math::{MNode, MRun, parse_linear};
+use add_writer_engine::math_gallery::{BUILT_INS, STRUCTURES, SYMBOL_SETS};
 use craft::behavior::{DisplayOrder, IconId, ItemSource, Selection};
 use craft::keymap::CommandRef;
 use craft::menu::ribbon::{Gallery, GalleryFace, GalleryItem, GalleryMore, RibbonGroup, RibbonRow};
@@ -17,8 +19,6 @@ use craft::ui::runtime::env::Label;
 use craft::ui::tile_grid::{CaptionPlace, Tile, TileGrid};
 use egui::{Color32, Ui};
 use serde_json::json;
-use add_writer_doc::math::{MNode, MRun, parse_linear};
-use add_writer_engine::math_gallery::{BUILT_INS, STRUCTURES, SYMBOL_SETS};
 
 use crate::WordApp;
 use crate::previews::{MathSource, math_key, math_picture, math_thumbnails};

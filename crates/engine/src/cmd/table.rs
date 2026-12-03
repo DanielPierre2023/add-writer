@@ -1,10 +1,10 @@
 //! Table Design and Table Layout tabs.
 
 use super::table_formula::parse_number;
-use serde_json::{Value, json};
 use add_writer_doc::collate::{SortKey, sort_key};
 use add_writer_doc::props::{Align, Border, BorderStyle, Borders, HeightRule, Rgb, TextDirection, VAlign};
 use add_writer_doc::{Block, Document, InlineObject, Paragraph, Path, Pos, RevisionKind, StoryRef, Table, para_block};
+use serde_json::{Value, json};
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

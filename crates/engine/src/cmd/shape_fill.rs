@@ -1,13 +1,13 @@
 //! Shape Format › Shape Fill (#1500): a solid colour with its transparency, or a gradient, for
 //! every selected shape, text box and drawing canvas.
 
-use serde_json::Value;
-use std::sync::Arc;
 use add_writer_doc::Pos;
 use add_writer_doc::fill::{Fill, Gradient, GradientFlip, GradientKind, PathShape};
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::props::Rgb;
 use add_writer_doc::wordart::GradStop;
+use serde_json::Value;
+use std::sync::Arc;
 
 use super::objects::{edit_obj, target_objects};
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
@@ -351,8 +351,8 @@ pub mod stops {
 #[cfg(test)]
 mod tests {
     use super::{Change, params, parse, stops};
-    use std::sync::Arc;
     use add_writer_doc::fill::{Fill, Gradient, GradientFlip, GradientKind, PathShape};
+    use std::sync::Arc;
 
     /// The variations Word writes for accent 1 (`tint`/`shade` with `satMod`, observed in Word 365).
     #[test]

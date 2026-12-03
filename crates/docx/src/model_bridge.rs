@@ -69,8 +69,8 @@ fn object_value_from_shared(
     source: craft_wordmodel::para::InlineObject,
     graphics: &mut GraphicCache,
 ) -> Result<add_writer_doc::para::InlineObject, DocxError> {
-    use craft_wordmodel::para::InlineObject as Source;
     use add_writer_doc::para::InlineObject as Target;
+    use craft_wordmodel::para::InlineObject as Source;
 
     match source {
         Source::Image { media, w, h, alt, float, crop, fx, ole } => Ok(Target::Image {
@@ -293,8 +293,8 @@ fn paragraph_value_to_shared(source: &add_writer_doc::para::Paragraph) -> Result
 }
 
 fn object_value_to_shared(source: &add_writer_doc::para::InlineObject) -> Result<craft_wordmodel::para::InlineObject, DocxError> {
-    use craft_wordmodel::para::InlineObject as Target;
     use add_writer_doc::para::InlineObject as Source;
+    use craft_wordmodel::para::InlineObject as Target;
 
     match source {
         Source::Image { media, w, h, alt, float, crop, fx, ole } => Ok(Target::Image {

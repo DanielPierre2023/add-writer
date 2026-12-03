@@ -7,11 +7,11 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use serde_json::Value;
 use add_writer_doc::section::SectionStart;
 use add_writer_doc::shrink::fit_document_typography;
 use add_writer_doc::{CharProps, Document, ParaProps, StoryRef};
 use add_writer_layout::{HideDeleted, LayoutCache, LayoutOptions, Page, Placed, ViewMode};
+use serde_json::Value;
 
 use crate::cmd::sel_result;
 use crate::{CmdError, CmdResult, Session, p};
@@ -338,7 +338,12 @@ fn doc_has_unreadable_body_font(doc: &Document, opts: &LayoutOptions) -> bool {
 }
 
 /// Collects all effective font sizes in points across a slice of blocks.
-fn collect_blocks_font_sizes(doc: &Document, blocks: &[Arc<add_writer_doc::Block>], table_chr: Option<&add_writer_doc::CharProps>, out: &mut Vec<f32>) {
+fn collect_blocks_font_sizes(
+    doc: &Document,
+    blocks: &[Arc<add_writer_doc::Block>],
+    table_chr: Option<&add_writer_doc::CharProps>,
+    out: &mut Vec<f32>,
+) {
     use add_writer_doc::styles::PartSet;
 
     for b in blocks {

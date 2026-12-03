@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use add_writer_layout::DocLayout;
 use craft::behavior::IconId;
 use craft::ui::buttons::{Button, IconButton};
 use craft::ui::contract::{Props as _, Show as _, ShowContainer as _, Sizing, clicked};
@@ -11,7 +12,6 @@ use craft::ui::layout_components::{Row, Stack};
 use craft::ui::patterns::form_dialogs::{PreviewPane, PreviewState, PreviewZoom};
 use craft::ui::primitives::textures::{Priority, Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails};
 use egui::{Color32, ColorImage, Ui};
-use add_writer_layout::DocLayout;
 
 use super::{PrintPage, layout_key, preview_options};
 use crate::WordApp;

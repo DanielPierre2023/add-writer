@@ -1,11 +1,11 @@
 //! #2201: inserting page numbers must preserve the header/footer story.
 use std::sync::Arc;
 
-use serde_json::json;
 use add_writer_doc::para::{GroupChild, InlineObject};
 use add_writer_doc::props::{Align, CharProps};
 use add_writer_doc::{Block, Document, Paragraph, PartKind, Path, StoryRef, Table, para_block};
 use add_writer_engine::{Selection, Session};
+use serde_json::json;
 
 fn fields(doc: &Document, story: StoryRef, name: &str) -> usize {
     doc.para_paths(story)

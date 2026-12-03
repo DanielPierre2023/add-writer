@@ -8,11 +8,11 @@
 //! Extending the selection from one cell into another (Shift+arrows, Shift+click, a drag) makes
 //! such cells, as in Word (`table::extend_selection`).
 
-use serde_json::{Value, json};
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Block, Paragraph, Pos};
 use add_writer_layout::hit::ColumnSelection;
+use serde_json::{Value, json};
 
 use super::{parse_pos, pos_json};
 use crate::{CmdError, CmdResult, ColumnBlock, CommandSpec, Selection, Session, p};

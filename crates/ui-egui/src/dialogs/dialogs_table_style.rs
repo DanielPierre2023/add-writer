@@ -3,6 +3,10 @@
 //! (line style, width and colour, and which edges) and cell alignment, over a live preview. OK
 //! runs `table.newStyle` / `table.modifyStyle` with only what changed.
 
+use add_writer_doc::props::{Align, Border, BorderStyle, Borders, TableLook, Underline, VAlign};
+use add_writer_doc::styles::{PartFormat, PartSet, TablePart, TableStyleProps};
+use add_writer_doc::{CharProps, Rgb, TextColor};
+use add_writer_engine::cmd::table_style::{self, CELL_ALIGNS};
 use craft::behavior::Anchor9;
 use craft::color_ui::ui::ColorPickerTab;
 use craft::font_manager::picker::FontPickerSettings;
@@ -26,10 +30,6 @@ use craft::ui::text::TextField;
 use egui::{Color32, Painter, Rect, Shape, Stroke, Ui, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::props::{Align, Border, BorderStyle, Borders, TableLook, Underline, VAlign};
-use add_writer_doc::styles::{PartFormat, PartSet, TablePart, TableStyleProps};
-use add_writer_doc::{CharProps, Rgb, TextColor};
-use add_writer_engine::cmd::table_style::{self, CELL_ALIGNS};
 
 use crate::WordApp;
 use crate::colors::{ColorFieldEmpty, Palette, color_field};
@@ -877,8 +877,8 @@ fn current_table_style(app: &WordApp) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use egui_kittest::kittest::Queryable;
     use add_writer_engine::Session;
+    use egui_kittest::kittest::Queryable;
 
     fn steps(h: &mut egui_kittest::Harness<'_, WordApp>) {
         for _ in 0..4 {
@@ -963,8 +963,8 @@ mod tests {
     #[test]
     fn choosing_default_font_and_size_on_sub_part_overrides_whole_table() {
         use crate::dialogs::host::FormHost;
-        use egui::accesskit::Role;
         use add_writer_doc::CharProps;
+        use egui::accesskit::Role;
 
         let mut app = WordApp::new(Session::new(add_writer_doc::Document::new()), crate::Services::default());
         app.run("insert.table", json!({"rows": 2, "cols": 2})).unwrap();

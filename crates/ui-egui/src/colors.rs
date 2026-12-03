@@ -9,6 +9,7 @@
 //! report it. The colour a command takes is any `RRGGBB`, so a custom colour needs nothing new
 //! below the UI.
 
+use add_writer_doc::Rgb;
 use craft::color_ui::ui::{ColorPickerDialog, ColorPickerDialogLayout, ColorPickerResult, ColorPickerTab};
 use craft::keymap::CommandRef;
 use craft::theme::Srgba;
@@ -22,7 +23,6 @@ use craft::ui::runtime::env::Label;
 use craft::ui::style::DataColor;
 use egui::{Color32, Ui};
 use serde_json::{Value, json};
-use add_writer_doc::Rgb;
 
 use crate::WordApp;
 use crate::dialogs::host::{DialogHooks, Settle};

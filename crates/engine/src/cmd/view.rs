@@ -1,9 +1,9 @@
 //! View tab and status bar: views, zoom, show/hide, panes.
 
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
 use add_writer_doc::{Zoom, ZoomFit};
 use add_writer_layout::{NumeralMode, ViewMode};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

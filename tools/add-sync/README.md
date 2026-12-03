@@ -36,9 +36,11 @@ Documents, user files, web pages and the shared craft-libs crates depend on thes
 - the document formats themselves (`.docx`, `.doc`, `.odt`, `.rtf`, `.txt`, `.md`, `.html`) and
   WordCraft's own markers inside them, so documents round-trip between both apps:
   the .docx fit part `customxml/wordcraftfit.xml` (root `wordcraftFit`, namespace
-  `urn:wordcraft:fit`, kind `wordcraft-fit-v1`), the passthrough keys `wordcraft:customXml.roots`
-  and `wordcraft:embedded.parts`, the canvas transform extension `urn:wordcraft:canvas-xfrm`, and
-  the ODT embedded-object marker `<wordcraft:odf-object`;
+  `urn:wordcraft:fit`, kind `wordcraft-fit-v1`), craft-docx's `wordcraft:*` passthrough keys
+  (`customXml.roots`, `embedded.parts`, `settings.orig`, `vbaProject.related`, `app.kept`,
+  `glossary.read`, `settings.mailMerge.rels`, `theme.fonts`, `unmodelled.roots` — the library names
+  them, so literals in tests keep the spelling), the canvas transform extension
+  `urn:wordcraft:canvas-xfrm`, and the ODT embedded-object marker `<wordcraft:odf-object`;
 - craft-libs' own emitted names where there is no hook: craft-odf writes `meta:generator`
   "WordCraft" and the ODF marker style names `WordCraft_20_*`; craft-proof searches
   `WordCraft/dictionaries` paths. Where craft-libs has a hook, ADD Writer uses it (see below);

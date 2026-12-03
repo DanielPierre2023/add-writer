@@ -2,6 +2,8 @@
 //! (Review › Tracking). Each fills a form from the session and ends in one command
 //! (`list.define`, `review.trackingOptions`), so agents get the same result without the dialog.
 
+use add_writer_doc::section::NumFormat;
+use add_writer_engine::cmd::lists::{LEVELS, caret_list, level_json, levels_of};
 use craft::behavior::{EditEvents, Selection, SelectionChange, keyed};
 use craft::ui::choice::Checkbox;
 use craft::ui::contract::{Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
@@ -19,8 +21,6 @@ use craft::ui::text::{NumberField, TextField};
 use egui::{Color32, Rect, Ui, pos2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::section::NumFormat;
-use add_writer_engine::cmd::lists::{LEVELS, caret_list, level_json, levels_of};
 
 use super::dialogs_para::{color_row, pick, radios, srgba, word};
 use super::host::{Asks, ChildAnswer, WordForm, open_form};
@@ -676,8 +676,8 @@ impl WordForm for TrackForm {
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
     use add_writer_engine::Session;
+    use serde_json::json;
 
     use super::super::host::FormHost;
     use super::super::host::testing::{confirm, harness};

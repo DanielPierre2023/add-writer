@@ -17,9 +17,9 @@
 
 use std::sync::OnceLock;
 
+use add_writer_doc::props::Rgb;
 use vello_cpu::Resources;
 use vello_cpu::kurbo::{self, Affine, BezPath};
-use add_writer_doc::props::Rgb;
 
 use crate::Rendered;
 

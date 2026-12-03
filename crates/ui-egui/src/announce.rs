@@ -2,9 +2,9 @@
 //! "Font 14pt"). Word raises these itself; here they go through a polite live region, which
 //! screen readers read when it appears.
 
+use add_writer_doc::Align;
 use egui::accesskit::{Live, Role};
 use serde_json::Value;
-use add_writer_doc::Align;
 
 use crate::WordApp;
 

@@ -1,6 +1,6 @@
 //! Original synthetic custom XML stores, written from the public OOXML package contract.
-use std::collections::BTreeMap;
 use add_writer_doc::{Path, StoryRef};
+use std::collections::BTreeMap;
 
 const REL_NS: &str = "http://schemas.openxmlformats.org/package/2006/relationships";
 const RT: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";

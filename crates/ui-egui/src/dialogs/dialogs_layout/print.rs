@@ -1,3 +1,5 @@
+use add_writer_engine::cmd::mailings::{ENVELOPE_SIZES, LABEL_PRODUCTS};
+use add_writer_geom::Region;
 use craft::ui::choice::{Checkbox, Radio, RadioGroup};
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::dialog::DialogId;
@@ -8,8 +10,6 @@ use craft::ui::sections::{DialogRole, FooterButton, Section};
 use craft::ui::text::{NumberField, TextField};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_engine::cmd::mailings::{ENVELOPE_SIZES, LABEL_PRODUCTS};
-use add_writer_geom::Region;
 
 use crate::WordApp;
 use crate::dialogs::host::{Asks, WordForm, open_form};

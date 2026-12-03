@@ -1,10 +1,10 @@
 use std::collections::BTreeMap;
 
+use add_writer_engine::StylesPaneDock;
 use craft::ui::patterns::dock::{PanePlace, PaneState};
 use craft::ui::runtime::env::PaneEdge;
 use egui::{Rect, pos2, vec2};
 use serde_json::Value;
-use add_writer_engine::StylesPaneDock;
 
 use super::{Pane, WordApp};
 

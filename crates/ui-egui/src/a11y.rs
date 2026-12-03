@@ -17,12 +17,12 @@ use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::sync::Arc;
 
-use egui::Rect;
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::props::TextDirection;
 use add_writer_doc::{Document, Path, Pos, StoryRef};
 use add_writer_layout::para::ClKind;
 use add_writer_layout::{DocLayout, LineEnd, ParaLayout, Placed};
+use egui::Rect;
 
 use craft::pages::ui::PlacedPage;
 use craft::pages::ui::access::{AccessBuilder, AccessDescriber, AccessNode, AccessPosition, BlockRole, MAX_RUN};

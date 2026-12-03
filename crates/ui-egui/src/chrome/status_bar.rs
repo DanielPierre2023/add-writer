@@ -3,6 +3,7 @@
 
 use std::cell::RefCell;
 
+use add_writer_doc::{PartKind, StoryRef};
 use craft::behavior::IconId;
 use craft::keymap::CommandRef;
 use craft::theme::ControlSize;
@@ -16,7 +17,6 @@ use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::value_drag::{Slider, SliderScale};
 use egui::Ui;
 use serde_json::json;
-use add_writer_doc::{PartKind, StoryRef};
 
 use super::{dictionary_problem, status_count_text};
 use crate::WordApp;

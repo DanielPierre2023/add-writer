@@ -3,8 +3,8 @@
 //!
 //! `cargo run --release -p add-writer-engine --example typing_bench -- doc.docx [keys]`
 
-use serde_json::json;
 use add_writer_engine::Session;
+use serde_json::json;
 
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();

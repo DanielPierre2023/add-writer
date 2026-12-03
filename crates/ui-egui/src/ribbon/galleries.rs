@@ -1,6 +1,8 @@
 //! The ribbon's galleries: Styles, Style Sets, Table Styles (on the framework `Gallery`) and the
 //! Shapes and WordArt grids of the menus (on `TileGrid`). Previews are images from the real engine.
 
+use add_writer_doc::props::CharProps;
+use add_writer_doc::{Block, Document, Paragraph, Table, para_block};
 use craft::behavior::{DisplayOrder, ItemSource};
 use craft::keymap::CommandRef;
 use craft::menu::{Gallery, GalleryFace, GalleryItem, GalleryMore};
@@ -17,8 +19,6 @@ use craft::ui::runtime::env::Env;
 use craft::ui::tile_grid::{CaptionPlace, GridZoom, Tile, TileGrid};
 use egui::{Color32, ColorImage, Pos2, Ui};
 use serde_json::json;
-use add_writer_doc::props::CharProps;
-use add_writer_doc::{Block, Document, Paragraph, Table, para_block};
 
 use crate::WordApp;
 use crate::previews::{SnippetOptions, dim, picture_key, preview_revision, snippet_blocks, style_revision, style_snippet};

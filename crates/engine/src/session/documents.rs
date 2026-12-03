@@ -7,11 +7,11 @@ use std::path::{Path as FsPath, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use serde::Serialize;
-use serde_json::json;
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Document, Pos, StoryRef};
 use add_writer_layout::LayoutCache;
+use serde::Serialize;
+use serde_json::json;
 
 use super::{ColumnBlock, FindState, LayoutSlots, MathEdit, Selection, Session, TypedWord, Undo, ViewState, Widened, doc_bib_style};
 use crate::CmdError;

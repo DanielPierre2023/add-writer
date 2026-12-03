@@ -1,8 +1,8 @@
 //! Advanced paragraph tools (#5043): conversion and cleanup over the selection or the whole
 //! document, one undo step, Track Changes respected.
 
-use serde_json::json;
 use add_writer_doc::{InlineObject, Path, Pos, RevisionKind, SectionProps, StoryRef};
+use serde_json::json;
 
 use crate::Session;
 

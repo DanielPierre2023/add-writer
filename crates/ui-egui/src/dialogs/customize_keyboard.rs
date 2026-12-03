@@ -147,12 +147,12 @@ pub(crate) fn open(app: &mut WordApp, _name: &str, _params: &Value, parent: Opti
 
 #[cfg(test)]
 mod tests {
+    use add_writer_engine::Session;
     use craft::keymap::{Binding, CommandRef};
     use craft::ui::dialog::dialog_id;
     use egui::accesskit::Role;
     use egui_kittest::kittest::{By, NodeT, Queryable};
     use serde_json::json;
-    use add_writer_engine::Session;
 
     use super::KEY;
     use crate::{Services, WordApp};

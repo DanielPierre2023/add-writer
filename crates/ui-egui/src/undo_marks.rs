@@ -64,9 +64,9 @@ pub(crate) fn apply_edits<T: Value>(app: &mut WordApp, events: EditEvents<T>, ap
 #[cfg(test)]
 mod tests {
     use super::*;
+    use add_writer_engine::Session;
     use craft::behavior::{CancelReason, EditEvent, GestureId, Mixed};
     use serde_json::json;
-    use add_writer_engine::Session;
 
     fn app() -> WordApp {
         WordApp::new(Session::new(add_writer_doc::Document::from_text("Text")), crate::Services::default())

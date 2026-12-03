@@ -1,10 +1,10 @@
 //! Character formatting (Home › Font).
 
-use serde_json::{Value, json};
 use add_writer_doc::eq::{EncloseShape, EncloseStyle, Enclosure};
 use add_writer_doc::props::{Border, CharProps, Highlight, Rgb, TextColor, Underline, VertAlign};
 use add_writer_doc::resolve::ResolvedChar;
 use add_writer_doc::{InlineObject, PartKind, Pos, RevisionKind, StoryRef};
+use serde_json::{Value, json};
 
 use super::sel_result;
 use super::tools::{is_turkic, lower_char, upper_char};

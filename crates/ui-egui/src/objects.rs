@@ -27,6 +27,10 @@
 
 use std::sync::Arc;
 
+use add_writer_doc::para::{InlineObject, OBJ, Wrap};
+use add_writer_doc::{PartKind, Pos, StoryRef};
+use add_writer_layout::DocLayout;
+use add_writer_layout::hit::ObjectHit;
 use craft::behavior::geometry::{BoxAllow, BoxRules, BoxState, ScaleRule, SnapKind, SnapOptions, SnapSuspend, SnapTarget};
 use craft::behavior::kurbo::{BezPath, Point, Rect as DocRect, Vec2};
 use craft::behavior::{Axis, CanvasView, Cursor, CursorIcon, GesturePhase, Input, Metrics, Sense};
@@ -41,10 +45,6 @@ use craft::ui::runtime::env::Label;
 use craft::ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
 use egui::{Color32, CornerRadius, Pos2, Rect, Ui};
 use serde_json::json;
-use add_writer_doc::para::{InlineObject, OBJ, Wrap};
-use add_writer_doc::{PartKind, Pos, StoryRef};
-use add_writer_layout::DocLayout;
-use add_writer_layout::hit::ObjectHit;
 
 use crate::WordApp;
 

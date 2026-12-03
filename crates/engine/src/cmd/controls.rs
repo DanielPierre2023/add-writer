@@ -6,13 +6,13 @@
 //! (`sdtLocked`) or edited (`contentLocked`). Those rules live here and are called from the
 //! typing and deleting commands.
 
-use serde_json::{Value, json};
-use std::sync::Arc;
 use add_writer_doc::control::{ContentControl, ControlKind, ControlLock, ControlRange, ListItem, MAX_CONTROL_TEXT, MAX_LIST_ITEMS};
 use add_writer_doc::para::OBJ;
 use add_writer_doc::props::{CharProps, Rgb, TextColor};
 use add_writer_doc::styles::{Style, StyleKind};
 use add_writer_doc::{InlineObject, Pos, StoryRef};
+use serde_json::{Value, json};
+use std::sync::Arc;
 
 use super::{delete_selection, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
@@ -802,9 +802,9 @@ mod tests {
 mod editing_tests {
     use std::sync::Arc;
 
-    use serde_json::json;
     use add_writer_doc::StoryRef;
     use add_writer_doc::control::ControlKind;
+    use serde_json::json;
 
     use crate::Session;
 

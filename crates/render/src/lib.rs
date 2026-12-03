@@ -4,10 +4,6 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, Weak};
 
-use craft_metafile::{Item, Picture, PlacedItem, Seg};
-use vello_cpu::kurbo::{self, Affine, BezPath, Shape};
-use vello_cpu::peniko;
-use vello_cpu::{Pixmap, RenderContext, Resources};
 use add_writer_doc::Document;
 use add_writer_doc::para::ShapeKind;
 use add_writer_doc::props::Rgb;
@@ -15,6 +11,10 @@ use add_writer_fonts::FontDb;
 use add_writer_layout::Page;
 use add_writer_layout::display::Paint;
 use add_writer_layout::display::{DisplayOptions, Draw, Stroke, page_layers};
+use craft_metafile::{Item, Picture, PlacedItem, Seg};
+use vello_cpu::kurbo::{self, Affine, BezPath, Shape};
+use vello_cpu::peniko;
+use vello_cpu::{Pixmap, RenderContext, Resources};
 
 mod media;
 

@@ -11,6 +11,7 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
+use add_writer_engine::packs::{self, LanguageRow, Pack, Proofing};
 use craft::behavior::{ColumnKey, ColumnWidth, keyed};
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
@@ -29,7 +30,6 @@ use craft::ui::table::Table;
 use craft::ui::text::TextField;
 use egui::Ui;
 use serde_json::json;
-use add_writer_engine::packs::{self, LanguageRow, Pack, Proofing};
 
 use crate::WordApp;
 use crate::dialogs::host::{DialogHooks, Settle, open_with};
@@ -976,8 +976,8 @@ pub(crate) fn language_data_tab() -> AboutAppTab {
 mod tests {
     use std::sync::atomic::Ordering;
 
-    use serde_json::{Value, json};
     use add_writer_engine::packs::{self, Backend, FixedBackend};
+    use serde_json::{Value, json};
 
     use crate::WordApp;
 

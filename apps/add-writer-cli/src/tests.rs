@@ -190,7 +190,9 @@ fn automation_root_flags_are_taken_out_of_the_mcp_arguments() {
     let (roots, _) = automation_roots("mcp", &args(&["--automation-read-root", &read])).unwrap();
     let roots = roots.unwrap();
     assert!(roots.write_root().is_none());
-    assert!(roots.check(&format!("{write}/x.docx"), add_writer_engine::file_access::Access::Write).unwrap_err().contains("write authority is absent"));
+    assert!(
+        roots.check(&format!("{write}/x.docx"), add_writer_engine::file_access::Access::Write).unwrap_err().contains("write authority is absent")
+    );
 
     // No flags: nothing is confined and the arguments pass through.
     let (roots, left) = automation_roots("mcp", &args(&["--connect", "127.0.0.1:9"])).unwrap();

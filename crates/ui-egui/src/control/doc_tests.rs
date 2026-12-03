@@ -1,7 +1,7 @@
 //! The control channel's `doc`: methods addressed to an open document that isn't the active one.
 
-use serde_json::{Value, json};
 use add_writer_engine::Session;
+use serde_json::{Value, json};
 
 use craft::automation::control::{ControlRequest, Reply};
 

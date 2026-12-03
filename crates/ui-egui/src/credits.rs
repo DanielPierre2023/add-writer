@@ -104,7 +104,10 @@ fn about_info_for(identity: crate::os_window::LaunchIdentity, commit: Option<&st
     if identity == crate::os_window::LaunchIdentity::NightlyV1 {
         return AboutInfo::new(name, blurb, version)
             .links([
-                AboutLink::new("Source code: https://github.com/DanielPierre2023/add-writer".to_string(), "https://github.com/DanielPierre2023/add-writer"),
+                AboutLink::new(
+                    "Source code: https://github.com/DanielPierre2023/add-writer".to_string(),
+                    "https://github.com/DanielPierre2023/add-writer",
+                ),
                 // Opens only after a click; nothing is collected or sent automatically.
                 AboutLink::new("Report a problem".to_string(), "https://github.com/DanielPierre2023/add-writer/issues"),
             ])
@@ -112,7 +115,10 @@ fn about_info_for(identity: crate::os_window::LaunchIdentity, commit: Option<&st
     }
     AboutInfo::new(name, blurb, version)
         .links([
-            AboutLink::new(tl!("Source code: https://github.com/DanielPierre2023/add-writer").to_string(), "https://github.com/DanielPierre2023/add-writer"),
+            AboutLink::new(
+                tl!("Source code: https://github.com/DanielPierre2023/add-writer").to_string(),
+                "https://github.com/DanielPierre2023/add-writer",
+            ),
             AboutLink::new(tl!("Report a problem").to_string(), "https://github.com/DanielPierre2023/add-writer/issues"),
         ])
         .built_with(tl!("MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.").to_string())

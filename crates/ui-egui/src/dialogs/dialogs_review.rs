@@ -4,6 +4,7 @@
 //! `tools.autocorrect`), so scripts and agents get the same result without them. The Restrict
 //! Editing pane lives in `restrict_pane`.
 
+use add_writer_engine::cmd::tools::AutoCorrectPrefs;
 use craft::behavior::{ColumnKey, ColumnWidth, SelectionChange, keyed};
 use craft::host::PickRequest;
 use craft::theme::variant::Tone;
@@ -25,7 +26,6 @@ use craft::ui::text::TextField;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_engine::cmd::tools::AutoCorrectPrefs;
 
 use crate::WordApp;
 use crate::dialogs::host::{Asks, DialogHooks, Filed, FormHost, Settle, WordForm, open_form, open_form_with};
@@ -612,9 +612,9 @@ impl WordForm for AutoCorrectForm {
 
 #[cfg(test)]
 mod tests {
+    use add_writer_engine::Session;
     use egui::vec2;
     use serde_json::json;
-    use add_writer_engine::Session;
 
     use super::*;
     use crate::{Services, WordApp};

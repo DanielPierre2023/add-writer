@@ -7,12 +7,12 @@
 //! so every drag is one undo step. A right-to-left table's rows resize; its columns and corner
 //! don't yet (`ResizeTarget::resizable_columns`).
 
-use serde_json::Value;
 use add_writer_doc::props::{Align, HeightRule, VMerge};
 use add_writer_doc::table::MAX_COLS;
 use add_writer_doc::{Cell, Document, Path, StoryRef, Table};
 use add_writer_geom::Rect;
 use add_writer_layout::{DocLayout, Placed};
+use serde_json::Value;
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

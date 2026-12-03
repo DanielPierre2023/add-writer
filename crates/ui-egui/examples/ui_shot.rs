@@ -16,9 +16,9 @@
 //! folder rather than the person's, or in `"storeDir"` given on the same line (with
 //! `CRAFT_LANGUAGE_PACK_INDEX` for a local pack index).
 
-use craft::automation::control::{ControlChannel, ControlRequest};
 use add_writer_engine::Session;
 use add_writer_ui_egui::{Services, WordApp};
+use craft::automation::control::{ControlChannel, ControlRequest};
 
 static READY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 

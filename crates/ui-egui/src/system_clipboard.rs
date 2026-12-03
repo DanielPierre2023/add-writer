@@ -11,9 +11,9 @@ use std::sync::Arc;
 
 use craft::platform::clipboard::{HTML, RTF, Written};
 // PLAN(app-hub): craft facade path of the framework's clipboard handle, and the craft-platform dependency
+use add_writer_engine::cmd::paste::{MAX_PASTE_BYTES, MAX_PICTURE_BYTES};
 use craft::ui::runtime::commands::{ClipItem, ClipboardHandle};
 use serde_json::Value;
-use add_writer_engine::cmd::paste::{MAX_PASTE_BYTES, MAX_PICTURE_BYTES};
 
 use crate::{WordApp, paste_picture};
 
@@ -247,8 +247,8 @@ pub(crate) fn explain(app: &mut WordApp, id: &str, r: Result<Value, String>) -> 
 pub(crate) mod testing {
     use std::path::PathBuf;
 
-    use craft::platform::clipboard::{Clipboard, ClipboardBackend, ClipboardError, ClipboardImage, Flavor, MemoryClipboard, RGBA8, URI_LIST};
     use add_writer_engine::Session;
+    use craft::platform::clipboard::{Clipboard, ClipboardBackend, ClipboardError, ClipboardImage, Flavor, MemoryClipboard, RGBA8, URI_LIST};
 
     use crate::{Services, WordApp};
 

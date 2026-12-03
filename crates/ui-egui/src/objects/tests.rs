@@ -1058,10 +1058,10 @@ fn a_dragged_objects_snap_lines_include_the_page_margins_and_a_neighbouring_obje
 /// move a dragged object.
 #[test]
 fn nothing_to_snap_to() {
-    use craft::behavior::geometry::SnapTargets;
-    use egui::{Event, PointerButton};
     use add_writer_geom::{Point as GeomPoint, Rect as GeomRect, Spin};
     use add_writer_layout::{Page, Placed};
+    use craft::behavior::geometry::SnapTargets;
+    use egui::{Event, PointerButton};
 
     let moving = DocRect::new(100.0, 200.0, 150.0, 220.0);
     // Empty target set and negative tolerance never move anything.
@@ -1168,6 +1168,7 @@ fn nothing_to_snap_to() {
 fn assert_snap_move_guards_non_finite_moving_bounds() {
     use std::collections::VecDeque;
 
+    use add_writer_geom::{Point as GeomPoint, Rect as GeomRect, Spin};
     use craft::behavior::geometry::SnapLine;
     use craft::behavior::kurbo::Size;
     use craft::behavior::value::CancelReason;
@@ -1176,7 +1177,6 @@ fn assert_snap_move_guards_non_finite_moving_bounds() {
     use craft::ui::primitives::textures::{Revision, ThumbRender, ThumbRequest, ThumbSource};
     use craft::ui::style::DataColor;
     use egui::{Color32, Event, PointerButton};
-    use add_writer_geom::{Point as GeomPoint, Rect as GeomRect, Spin};
 
     struct BlankPage;
     impl ThumbSource<usize> for BlankPage {
@@ -1644,8 +1644,8 @@ fn typing_after_a_click_in_a_grouped_text_box_edits_its_text() {
 /// caret there. Before, the canvas took every click, as one static object.
 #[test]
 fn clicking_and_dragging_inside_a_canvas_works_on_its_members() {
-    use egui::{Event, PointerButton};
     use add_writer_engine::cmd::canvas::selected_member;
+    use egui::{Event, PointerButton};
     let mut a = WordApp::new(add_writer_engine::Session::new(Document::new()), crate::Services::default());
     a.run("view.commentsPane", json!({"value": false})).unwrap();
     a.run("insert.canvas", json!({"width": 400, "height": 300})).unwrap();

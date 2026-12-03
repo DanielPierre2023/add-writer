@@ -171,8 +171,11 @@ impl WordApp {
                 self.session.stamp_save();
             }
             // Word documents are encrypted with the document's password, if it has one.
-            let password =
-                if matches!(id, "file.save" | "file.saveAs") { self.session.password.as_ref().map(add_writer_engine::Password::as_str) } else { None };
+            let password = if matches!(id, "file.save" | "file.saveAs") {
+                self.session.password.as_ref().map(add_writer_engine::Password::as_str)
+            } else {
+                None
+            };
             let opts = add_writer_engine::cmd::file::export_options(&self.session, &params);
             let bytes = match add_writer_engine::io::save_bytes_with(&name, &self.session.doc, password, &opts) {
                 Ok(bytes) => bytes,

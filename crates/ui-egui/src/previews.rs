@@ -7,14 +7,14 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
+use add_writer_doc::props::CharProps;
+use add_writer_doc::{Block, Document, Paragraph, Table, para_block};
 use craft::theme::Mode;
 use craft::ui::display::Picture;
 use craft::ui::list::ThumbAspect;
 use craft::ui::primitives::textures::{LoadedPicture, Revision, ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails};
 use craft::ui::runtime::env::Label;
 use egui::{Color32, ColorImage, Vec2};
-use add_writer_doc::props::CharProps;
-use add_writer_doc::{Block, Document, Paragraph, Table, para_block};
 
 use crate::WordApp;
 

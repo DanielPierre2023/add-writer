@@ -6,7 +6,9 @@ use std::sync::Arc;
 
 use add_writer_doc::math::MathJc;
 use add_writer_doc::numbering::{Level, LevelSuffix};
-use add_writer_doc::para::{COLUMN_BREAK, InlineObject, LINE_BREAK, NoteKind, OBJ, PAGE_BREAK, PTabAlign, PTabBase, RubyAlign, SOFT_HYPHEN, WrapText};
+use add_writer_doc::para::{
+    COLUMN_BREAK, InlineObject, LINE_BREAK, NoteKind, OBJ, PAGE_BREAK, PTabAlign, PTabBase, RubyAlign, SOFT_HYPHEN, WrapText,
+};
 use add_writer_doc::props::{Align, CharProps, LineSpacing, ParaProps, TabAlign, TabLeader, TabStop};
 use add_writer_doc::resolve::{ResolvedChar, ResolvedPara};
 use add_writer_doc::section::NumFormat;

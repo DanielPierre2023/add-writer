@@ -13,14 +13,14 @@
 
 use std::sync::Arc;
 
-use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::{Value, json};
 use add_writer_doc::freeform::{FreePath, Freeform, InkTool, MAX_INK_PER_PAGE, MAX_POINTS};
 use add_writer_doc::para::{Anchor, Float, InlineObject, OBJ, ShapeKind, Wrap};
 use add_writer_doc::props::Rgb;
 use add_writer_doc::{CharProps, Pos, StoryRef};
 use add_writer_geom::Rect;
 use add_writer_layout::{DocLayout, Placed};
+use serde::{Deserialize, Deserializer, Serialize};
+use serde_json::{Value, json};
 
 use super::ink_shape::{ArrowParts, InkShape, arrow_parts, pair_parts, recognise};
 use super::pos_json;

@@ -1,7 +1,7 @@
 //! Relative font sizes keep each selected run's size (#4903).
 
-use serde_json::json;
 use add_writer_doc::{Document, Pos};
+use serde_json::json;
 
 use crate::Session;
 

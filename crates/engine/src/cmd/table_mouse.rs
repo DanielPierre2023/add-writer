@@ -10,12 +10,12 @@
 
 use std::collections::BTreeMap;
 
-use serde_json::Value;
 use add_writer_doc::para::Anchor;
 use add_writer_doc::props::TableFloat;
 use add_writer_doc::{Document, Path, Pos, StoryRef, Table};
 use add_writer_geom::{Point, Rect};
 use add_writer_layout::{DocLayout, Placed};
+use serde_json::Value;
 
 use super::table_resize::{self, CellBox, DrawnRow, Edge, REACH, ResizeTarget, clean_reach, span};
 use super::{sel_result, table};

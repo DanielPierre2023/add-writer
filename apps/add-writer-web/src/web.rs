@@ -5,6 +5,9 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use add_writer_engine::Session;
+use add_writer_ui_egui::prefs::Prefs;
+use add_writer_ui_egui::{Services, WordApp};
 use craft::automation::control::ControlChannel;
 use craft::host::{Files, Host, Wake};
 use craft::platform::appearance::SystemReader;
@@ -17,9 +20,6 @@ use craft::ui::InstallSpec;
 use craft::ui::shell::embed;
 use craft::window::system::NoWindows;
 use wasm_bindgen::JsCast as _;
-use add_writer_engine::Session;
-use add_writer_ui_egui::prefs::Prefs;
-use add_writer_ui_egui::{Services, WordApp};
 
 mod font_store;
 const CANVAS_ID: &str = "add_writer_canvas";

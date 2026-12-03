@@ -4,6 +4,8 @@
 //! `table.draw` / `table.eraser` with page coordinates (one undo step each). Esc or the button
 //! again turns it off. The geometry decisions are the engine's (`cmd::table_draw`).
 
+use add_writer_engine::cmd::table_draw::{self, Stroke as Kind};
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::Point;
 use craft::behavior::{CancelReason, Cursor, IconId, PaintedCursor, PointerGlyph};
 use craft::pages::ui::{PageBody, PageRegion};
@@ -11,8 +13,6 @@ use craft::ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPath, 
 use craft::ui::primitives::{Draw, PaintShape, StrokeColor, StrokeWidth};
 use egui::Pos2;
 use serde_json::{Value, json};
-use add_writer_engine::cmd::table_draw::{self, Stroke as Kind};
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 use crate::ink::{page_under, page_xy, placed};

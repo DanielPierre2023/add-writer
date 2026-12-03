@@ -1,5 +1,6 @@
 //! Language-aware proofing task pane, laid out from black-box observation of Word on Windows.
 
+use add_writer_engine::Selection;
 use craft::behavior::{DisplayOrder, ItemSource};
 use craft::theme::variant::Tone;
 use craft::ui::buttons::{Button, IconButton};
@@ -14,7 +15,6 @@ use craft::ui::text::TextField;
 use egui::Ui;
 use serde::Serialize;
 use serde_json::{Value, json};
-use add_writer_engine::Selection;
 
 use crate::WordApp;
 
@@ -309,9 +309,9 @@ fn body(app: &mut WordApp, ui: &mut Ui, form: &mut SpellingForm) {
 
 #[cfg(test)]
 mod tests {
-    use egui_kittest::kittest::Queryable;
     use add_writer_doc::{Document, Pos, StoryRef};
     use add_writer_engine::Session;
+    use egui_kittest::kittest::Queryable;
 
     use super::*;
     use crate::Services;

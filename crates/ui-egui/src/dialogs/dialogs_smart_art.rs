@@ -27,14 +27,14 @@ use craft::ui::runtime::edit::next_gesture_id;
 use craft::ui::runtime::env::{Env, Label};
 use craft::ui::runtime::focus::{self, FocusTarget};
 // PLAN: assumed `RuleKind` re-exported from `craft::ui::style`
+use add_writer_doc::props::Rgb;
+use add_writer_doc::smart_art::{MAX_ITEMS, SmartArtColors, SmartArtLayout, SmartArtSpec};
 use craft::ui::style::{DataColor, RuleKind};
 use craft::ui::text::TextField;
 use craft::ui::tile_grid::{GridZoom, Tile, TileGrid};
 use egui::{Color32, CornerRadius, Pos2, Rect, Ui, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::props::Rgb;
-use add_writer_doc::smart_art::{MAX_ITEMS, SmartArtColors, SmartArtLayout, SmartArtSpec};
 
 use crate::WordApp;
 // PLAN: assumed dg.A5 `colors::{color_field, ColorFieldEmpty, AutoFace, Palette}` as the contract row gives them (ribbon-w11)

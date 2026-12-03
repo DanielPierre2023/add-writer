@@ -16,6 +16,7 @@ use craft::ui::display::Text;
 use craft::ui::layout_components::Row;
 use craft::ui::list::{ListRow, ThumbAspect, ThumbSize};
 // PLAN: assumed `FormCx::accept` (dialogs-w5, S-L285)
+use add_writer_doc::chart::{ChartSpec, ChartType, MAX_POINTS, MAX_SERIES};
 use craft::ui::patterns::form_dialogs::FormCx;
 use craft::ui::primitives::DataWidth;
 use craft::ui::runtime::env::Label;
@@ -26,7 +27,6 @@ use craft::ui::tile_grid::{GridZoom, Tile, TileGrid};
 use egui::{Color32, Ui, Vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::chart::{ChartSpec, ChartType, MAX_POINTS, MAX_SERIES};
 
 use crate::WordApp;
 use crate::dialogs::host::{Asks, WordForm, open_form};

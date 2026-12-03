@@ -7,14 +7,14 @@
 
 use std::collections::HashMap;
 
-use serde_json::{Value, json};
-use std::sync::Arc;
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::para::OBJ;
 use add_writer_doc::props::{LineSpacing, TabAlign, TabLeader, TabStop};
 use add_writer_doc::styles::{Style, StyleKind};
 use add_writer_doc::{CharProps, InlineObject, ParaProps, PartKind, Pos, StoryRef};
 use add_writer_engine::{Selection, Session};
+use serde_json::{Value, json};
+use std::sync::Arc;
 
 use crate::fields::{self, ZField};
 use crate::rich;

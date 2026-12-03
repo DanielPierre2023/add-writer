@@ -1,8 +1,8 @@
 //! A picture's hyperlink (#5267): Word keeps it on the drawing (`wp:docPr/a:hlinkClick`,
 //! ECMA-376 Part 1 §20.4.2.5) rather than in a `w:hyperlink` around the run. Original
 //! synthetic packages; the 2×2 picture is generated in code.
-use std::sync::Arc;
 use add_writer_doc::{CharProps, Document, InlineObject, Pos};
+use std::sync::Arc;
 
 fn png() -> Vec<u8> {
     add_writer_geom::picture::encode_format(

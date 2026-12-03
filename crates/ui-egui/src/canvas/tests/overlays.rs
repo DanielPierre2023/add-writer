@@ -333,8 +333,8 @@ fn drawing_grid_starts_at_the_margins_and_stays_inside_them() {
 
 #[test]
 fn context_menu_crop_item_activates_crop_mode() {
-    use egui_kittest::kittest::Queryable;
     use add_writer_doc::para::{InlineObject, OBJ};
+    use egui_kittest::kittest::Queryable;
     let mut app = WordApp::new(add_writer_engine::Session::new(add_writer_doc::Document::new()), Default::default());
     let pic = InlineObject::Image {
         media: "m".into(),

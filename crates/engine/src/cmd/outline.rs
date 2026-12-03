@@ -6,11 +6,11 @@
 use std::collections::{BTreeSet, HashMap};
 use std::hash::{Hash, Hasher};
 
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
 use add_writer_doc::{Block, Document, Pos, StoryRef};
 use add_writer_layout::ViewMode;
 use add_writer_layout::outline::{self as ol, BODY, OutlineView};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

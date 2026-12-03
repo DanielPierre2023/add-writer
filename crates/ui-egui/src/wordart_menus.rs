@@ -2,6 +2,9 @@
 //! Transform). Previews are drawn in code from our own styles and the warp geometry itself;
 //! the style gallery is `ribbon::galleries::wordart`.
 
+use add_writer_doc::Rgb;
+use add_writer_doc::fill::{Fill, Gradient, GradientFlip, GradientKind};
+use add_writer_doc::wordart::{DRAWN_WARPS, GradStop, TextFill, TextWarp, art_style};
 use craft::behavior::keyed;
 use craft::draw::ui::GradientSwatch;
 use craft::menu::CommandRef;
@@ -14,9 +17,6 @@ use craft::ui::primitives::ContentPainterCx;
 use craft::ui::tile_grid::{CaptionPlace, Tile, TileGrid};
 use egui::{Align2, Color32, Pos2, Rect, Stroke, Ui, pos2, vec2};
 use serde_json::json;
-use add_writer_doc::Rgb;
-use add_writer_doc::fill::{Fill, Gradient, GradientFlip, GradientKind};
-use add_writer_doc::wordart::{DRAWN_WARPS, GradStop, TextFill, TextWarp, art_style};
 
 use crate::WordApp;
 use crate::colors::Target;

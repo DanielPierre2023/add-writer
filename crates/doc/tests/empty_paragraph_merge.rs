@@ -1,6 +1,6 @@
-use std::sync::Arc;
 use add_writer_doc::props::{Align, CharProps, ParaProps};
 use add_writer_doc::{Block, Document, Paragraph, Path, Pos, StoryRef, Table, para_block};
+use std::sync::Arc;
 
 /// Build an empty heading followed by explicitly formatted, mixed-run body text.
 fn fixture(first: &str, style: Option<&str>) -> Document {

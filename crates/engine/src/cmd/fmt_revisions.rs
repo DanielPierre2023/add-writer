@@ -10,14 +10,14 @@
 
 use std::sync::Arc;
 
-use serde::Serialize;
-use serde_json::{Value, json};
 use add_writer_doc::props::VMerge;
 use add_writer_doc::props::{CellProps, CharProps, ParaProps, PropChange, RowProps, TableProps};
 use add_writer_doc::section::SectionProps;
 use add_writer_doc::styles::Style;
 use add_writer_doc::table::{Cell, Row, Table};
 use add_writer_doc::{Block, Blocks, Document, Paragraph, Path, Revision, RevisionKind, StoryRef};
+use serde::Serialize;
+use serde_json::{Value, json};
 
 use crate::Session;
 

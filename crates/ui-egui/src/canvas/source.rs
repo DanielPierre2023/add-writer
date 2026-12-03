@@ -6,11 +6,11 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
+use add_writer_doc::{Document, Pos};
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::Size;
 use craft::pages::ui::PageSource;
 use craft::ui::primitives::textures::{LoadedPicture, Revision, ThumbRender, ThumbRequest, ThumbSource};
-use add_writer_doc::{Document, Pos};
-use add_writer_layout::DocLayout;
 
 use super::WordApp;
 use super::pages::{PageKeys, page_doc, page_render_options, page_shows, view_key};

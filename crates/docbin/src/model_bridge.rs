@@ -53,8 +53,8 @@ fn paragraph_value(source: craft_wordmodel::para::Paragraph) -> Result<add_write
 }
 
 fn object_value(source: craft_wordmodel::para::InlineObject) -> Result<add_writer_doc::para::InlineObject, DocbinError> {
-    use craft_wordmodel::para::InlineObject as Source;
     use add_writer_doc::para::InlineObject as Target;
+    use craft_wordmodel::para::InlineObject as Source;
 
     match source {
         Source::Group { w, h, float, ch_w, ch_h, children, canvas } => Ok(Target::Group {

@@ -2,6 +2,7 @@
 //! pass's press and keys have moved the caret before it is looked at. The marks are an app
 //! canvas control, so they paint through the pipeline's `Draw` with theme stroke widths.
 
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::Point;
 use craft::behavior::motion::MotionMode;
 use craft::behavior::{Input, Metrics};
@@ -13,7 +14,6 @@ use craft::ui::primitives::{FaceRun, PaintShape, StrokeWidth, TextRun};
 use craft::ui::runtime::env::Label;
 use craft::ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
 use egui::{Color32, Pos2, Rect, Response, Ui, pos2, vec2};
-use add_writer_layout::DocLayout;
 
 use super::cursor::{caret_color_at, preedit_cursor_chars};
 use super::story::dims_body;

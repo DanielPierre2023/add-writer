@@ -1,8 +1,8 @@
 //! Original nested-picture controls. No native output or external assets are embedded.
-use std::sync::Arc;
 use add_writer_doc::para::{Anchor, CanvasStyle, Float, GroupChild, ShapeKind, Wrap};
 use add_writer_doc::props::Rgb;
 use add_writer_doc::{Document, InlineObject, Paragraph, PartKind, Pos, StoryRef, TextBody, para_block};
+use std::sync::Arc;
 
 // Original solid RGB(0,72,192), generated in code for these controls.
 const BLUE_PNG: &[u8] = &[

@@ -3,11 +3,11 @@
 use add_writer_proof::cs::install_dictionary;
 mod czech_test_dict;
 
+use add_writer_doc::props::BorderStyle;
+use add_writer_doc::{Pos, StoryRef};
 use serde_json::json;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use add_writer_doc::props::BorderStyle;
-use add_writer_doc::{Pos, StoryRef};
 
 use crate::{Session, cmd};
 
@@ -4179,7 +4179,10 @@ fn rejecting_a_reopened_style_change_keeps_style_metadata() {
         builtin: true,
         quick: true,
         priority: Some(7),
-        table: Some(TableStyleParts { header_chr: add_writer_doc::props::CharProps { bold: Some(true), ..Default::default() }, ..Default::default() }),
+        table: Some(TableStyleParts {
+            header_chr: add_writer_doc::props::CharProps { bold: Some(true), ..Default::default() },
+            ..Default::default()
+        }),
         ..Default::default()
     });
     run(&mut s, "text.insert", json!({"text": "Heading text"}));
@@ -8634,8 +8637,8 @@ fn timestamps_come_from_the_clock() {
 
 #[test]
 fn charts_and_diagrams_can_be_selected_and_deleted_but_not_moved() {
-    use std::sync::Arc;
     use add_writer_doc::para::InlineObject;
+    use std::sync::Arc;
     let mut s = s();
     run(&mut s, "text.insert", json!({"text": "Before "}));
     let chart = InlineObject::Graphic { w: 200.0, h: 100.0, alt: String::new(), float: Default::default(), graphic: Arc::new(Default::default()) };
@@ -8697,9 +8700,9 @@ fn inserted_chart_is_saved_and_reopened_with_its_data() {
 fn redrawing_a_chart_keeps_the_chart_as_read() {
     // A chart read from a file keeps its original (`source`) through drawing it again (when it
     // opens or is resized): saving writes that back while the chart is unchanged.
-    use std::sync::Arc;
     use add_writer_doc::graphic::{Embedded, Graphic, GraphicKind};
     use add_writer_doc::para::InlineObject;
+    use std::sync::Arc;
     let spec = add_writer_doc::chart::ChartSpec::sample(add_writer_doc::chart::ChartType::Column);
     let source = Arc::new(Embedded { xml: format!("{} mime=\"x\" ole=\"false\"/>", Embedded::ODF_OBJECT), refs: Vec::new() });
     let graphic = Graphic { kind: GraphicKind::Chart, chart: Some(Arc::new(spec)), source: Some(source.clone()), ..Default::default() };
@@ -8844,8 +8847,13 @@ fn hostile_chart_data_is_capped() {
     }
     // A chart without a model (from another program) is shown, not edited.
     let mut s = self::s();
-    let foreign =
-        add_writer_doc::para::InlineObject::Graphic { w: 200.0, h: 100.0, alt: String::new(), float: Default::default(), graphic: Default::default() };
+    let foreign = add_writer_doc::para::InlineObject::Graphic {
+        w: 200.0,
+        h: 100.0,
+        alt: String::new(),
+        float: Default::default(),
+        graphic: Default::default(),
+    };
     s.doc.insert_object(&Pos::body(0, 0), foreign, &Default::default()).unwrap();
     run(&mut s, "select.range", json!({"anchor": Pos::body(0, 0), "focus": Pos::body(0, add_writer_doc::para::OBJ.len_utf8())}));
     assert!(s.run("chart.type", &json!({"type": "pie"})).is_err());
@@ -8882,8 +8890,8 @@ fn accessibility_findings_follow_the_document() {
 
 #[test]
 fn accessibility_reports_a_chart_without_alt_text() {
-    use std::sync::Arc;
     use add_writer_doc::para::InlineObject;
+    use std::sync::Arc;
     let mut s = s();
     let chart = InlineObject::Graphic { w: 200.0, h: 100.0, alt: " ".into(), float: Default::default(), graphic: Arc::new(Default::default()) };
     s.doc.insert_object(&Pos::body(0, 0), chart, &Default::default()).unwrap();
@@ -9709,7 +9717,8 @@ fn define_bullet_gives_the_selection_a_bullet_of_its_own() {
     // A paragraph numbered only by its style keeps the style's level (review of #2860).
     let mut s2 = Session::new(add_writer_doc::Document::from_text("Styled"));
     let styled = Arc::make_mut(&mut s2.doc.numbering).try_add_list(add_writer_doc::ListKind::Bullet).unwrap();
-    Arc::make_mut(&mut s2.doc.styles).get_mut("ListParagraph").unwrap().para.numbering = Some(add_writer_doc::props::NumRef { num: styled, level: 1 });
+    Arc::make_mut(&mut s2.doc.styles).get_mut("ListParagraph").unwrap().para.numbering =
+        Some(add_writer_doc::props::NumRef { num: styled, level: 1 });
     s2.doc.para_mut(add_writer_doc::StoryRef::Body, &add_writer_doc::Path::top(0)).unwrap().props.style = Some("ListParagraph".into());
     assert!(s2.doc.para_at(&Pos::body(0, 0)).unwrap().props.numbering.is_none(), "no numbering of its own");
     s2.sel = crate::Selection::caret(Pos::body(0, 0));
@@ -13127,7 +13136,8 @@ fn inspect_document_hidden_text_in_every_story_and_from_styles() {
     }
     tags.sort();
     assert_eq!(tags.iter().map(|t| t.0).collect::<Vec<_>>(), ["body", "cell", "comment", "endnote", "footer", "footnote", "header", "textBox"]);
-    let stories = |d: &add_writer_doc::Document| std::iter::once(StoryRef::Body).chain(d.parts.keys().map(|k| StoryRef::Part(*k))).collect::<Vec<_>>();
+    let stories =
+        |d: &add_writer_doc::Document| std::iter::once(StoryRef::Body).chain(d.parts.keys().map(|k| StoryRef::Part(*k))).collect::<Vec<_>>();
     let para_counts = |d: &add_writer_doc::Document| stories(d).into_iter().map(|st| (st, d.para_paths(st).len())).collect::<Vec<_>>();
     let counts_before = para_counts(&s.doc);
     let all_text = |d: &add_writer_doc::Document| -> String {
@@ -13739,8 +13749,8 @@ fn quick_parts_use_the_documents_building_blocks() {
 
 #[test]
 fn toc_collects_cell_headings() {
-    use std::sync::Arc;
     use add_writer_doc::{Block, CharProps, InlineObject, Paragraph, Path, Table, para_block};
+    use std::sync::Arc;
     let mut earlier = Table::new(1, 1, 180.0);
     earlier.rows[0].cells[0].blocks = vec![para_block(Paragraph::with_text("Earlier", CharProps::default()).styled("Heading1"))];
     let mut nested = Table::new(1, 1, 180.0);
@@ -14606,8 +14616,8 @@ fn an_odt_scatter_chart_reopens_without_lines() {
 /// their series as read.
 #[test]
 fn an_opened_odf_scatter_series_keeps_its_markers() {
-    use std::sync::Arc;
     use add_writer_doc::para::InlineObject;
+    use std::sync::Arc;
     let mut s = Session::new(add_writer_doc::Document::new());
     run(&mut s, "insert.chart", json!({"type": "scatter"}));
     let undrawn = |doc: &add_writer_doc::Document| {

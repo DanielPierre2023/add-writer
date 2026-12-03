@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
-use serde_json::Value;
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Document, PartKind, Path, Pos, StoryRef};
 use add_writer_layout::{DocLayout, LayoutCache, LayoutOptions, ViewMode};
+use serde_json::Value;
 
 use crate::{CmdError, ImeEditOutcome, Registry};
 

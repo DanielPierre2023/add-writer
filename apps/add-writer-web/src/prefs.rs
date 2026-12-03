@@ -2,8 +2,8 @@
 //! file (theme, interface size, recent symbols, editing options…), kept by the settings store in the
 //! browser's `localStorage`. A value stored by an earlier build under `add-writer.ui` is imported once.
 
-use craft::settings::SharedSettings;
 use add_writer_ui_egui::prefs::Prefs;
+use craft::settings::SharedSettings;
 
 /// Opens the settings store over the browser's `localStorage`. Changes are written at once on the
 /// next tick: a reload or closed tab never runs exit code.
@@ -12,8 +12,8 @@ pub fn open() -> (SharedSettings<Prefs>, craft::settings::LoadReport) {
     use std::sync::Arc;
     use std::time::Duration;
 
-    use craft::settings::{LegacyFile, LocalStorageFiles, Location, OpenOptions, SettingsStore};
     use add_writer_ui_egui::prefs::legacy_ui_json;
+    use craft::settings::{LegacyFile, LocalStorageFiles, Location, OpenOptions, SettingsStore};
 
     /// Largest stored value read back (`localStorage` holds about 5 MB per site).
     const MAX_STORED: usize = 4 << 20;

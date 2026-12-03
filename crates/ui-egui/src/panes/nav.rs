@@ -1,5 +1,8 @@
 use std::borrow::Cow;
 
+use add_writer_doc::numbering::{Counters, LevelSuffix};
+use add_writer_doc::section::NumFormat;
+use add_writer_doc::{Document, Path, Pos, StoryRef};
 use craft::behavior::{DisplayOrder, EditEvent, ItemSource, Selection, SelectionChange, keyed};
 use craft::ui::contract::{Bind, CollectionEvent, Props, SelectMode, Show, ShowCollection};
 use craft::ui::display::Text;
@@ -10,9 +13,6 @@ use craft::ui::tabs::{Tab, TabKind, TabStrip};
 use craft::ui::text::TextField;
 use egui::Ui;
 use serde_json::json;
-use add_writer_doc::numbering::{Counters, LevelSuffix};
-use add_writer_doc::section::NumFormat;
-use add_writer_doc::{Document, Path, Pos, StoryRef};
 
 use super::WordApp;
 

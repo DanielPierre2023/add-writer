@@ -8,11 +8,11 @@
 
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use add_writer_doc::graphic::{Graphic, GraphicKind};
 use add_writer_doc::para::{Float, InlineObject};
 use add_writer_doc::props::Rgb;
 use add_writer_doc::smart_art::{MAX_ITEMS, MAX_LEVEL, SmartArtColors, SmartArtItem, SmartArtLayout, SmartArtSpec, clean_text};
+use serde_json::{Value, json};
 
 use super::delete_selection;
 use super::objects::selected;

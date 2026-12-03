@@ -789,9 +789,9 @@ pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Optio
 #[cfg(test)]
 mod tests {
     use super::*;
+    use add_writer_engine::Session;
     use egui_kittest::kittest::Queryable;
     use serde_json::json;
-    use add_writer_engine::Session;
 
     use crate::{Services, WordApp};
 

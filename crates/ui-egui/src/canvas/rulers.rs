@@ -3,6 +3,8 @@
 //! into commands. Margins, indents and column gaps run on every step of a drag, joined into one undo step; tab stops
 //! and table borders run once, on the commit. A cancelled drag takes back what it ran.
 
+use add_writer_doc::props::{TAB_POS_EPS, TabAlign, TabLeader, TabStop};
+use add_writer_engine::cmd::table_resize::Edge;
 use craft::behavior::{EditEvents, GestureId, GesturePhase};
 use craft::pages::Margins;
 use craft::pages::ui::{PageEdges, PageRulers};
@@ -11,8 +13,6 @@ use craft::text::ui::ruler::{RulerValues, TabAlign as RulerAlign, TabLeader as R
 use craft::ui::contract::Bind;
 use craft::ui::runtime::env::UnitKind;
 use serde_json::{Map, Value};
-use add_writer_doc::props::{TAB_POS_EPS, TabAlign, TabLeader, TabStop};
-use add_writer_engine::cmd::table_resize::Edge;
 
 use super::{DocLayout, Placed, Ui, WordApp, json};
 use crate::table_resize::ruler_params;

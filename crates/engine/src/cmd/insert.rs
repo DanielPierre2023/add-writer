@@ -1,9 +1,9 @@
 //! Insert tab: pages, tables, pictures, shapes, links, bookmarks, headers/footers, text, symbols.
 
-use serde_json::{Value, json};
 use add_writer_doc::para::{Float, InlineObject, ShapeKind, Wrap};
 use add_writer_doc::props::{Align, Border, Borders, CharProps, Rgb, TabAlign, TabStop, TextColor};
 use add_writer_doc::{Block, Paragraph, PartKind, Path, Pos, StoryRef, Table, para_block};
+use serde_json::{Value, json};
 
 use super::{delete_selection, sel_result, split_para, type_text, type_text_with_lang};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

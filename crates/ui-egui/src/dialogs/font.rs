@@ -2,6 +2,8 @@
 //! New Bullet's bullet. The form is a [`WordForm`]; OK runs one `format.set` with only what the user
 //! changed, or hands the form back to Define New Bullet when it was opened from there.
 
+use add_writer_doc::Rgb;
+use add_writer_doc::props::{CharProps, TextColor, Underline, VertAlign};
 use craft::behavior::ColumnWidth;
 use craft::font_manager::picker::FontPickerSettings;
 use craft::ui::choice::Checkbox;
@@ -18,8 +20,6 @@ use craft::ui::text::NumberField;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::Rgb;
-use add_writer_doc::props::{CharProps, TextColor, Underline, VertAlign};
 
 use super::dialogs_bullet::DefineBulletForm;
 use super::host::{Asks, ChildAnswer, WordForm, open_form};

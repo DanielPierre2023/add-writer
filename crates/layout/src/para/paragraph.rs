@@ -475,7 +475,14 @@ impl<'a> Shaped<'a> {
         self.notes.push((self.b.clusters.len().saturating_sub(1), id));
     }
 
-    fn equation(&mut self, cx: &Cx, k: usize, slot: Slot, rc: &Arc<ResolvedChar>, (linear, display, math): (&str, bool, &add_writer_doc::math::Math)) {
+    fn equation(
+        &mut self,
+        cx: &Cx,
+        k: usize,
+        slot: Slot,
+        rc: &Arc<ResolvedChar>,
+        (linear, display, math): (&str, bool, &add_writer_doc::math::Math),
+    ) {
         let avail = (cx.env.width - cx.rp.indent_left.max(0.0) - cx.rp.indent_right.max(0.0)).max(12.0);
         let ml = crate::math::layout_equation(math, linear, rc, display, avail, &cx.math_props, &mut self.eq_counter);
         // The line is at least as tall as the text around it.

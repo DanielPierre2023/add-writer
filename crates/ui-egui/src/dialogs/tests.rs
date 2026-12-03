@@ -1,10 +1,10 @@
 use super::*;
-use craft::ui::dialog::{DialogId, HeldOk};
-use egui_kittest::kittest::{NodeT, Queryable};
-use serde_json::{Value as Json, json};
 use add_writer_doc::Pos;
 use add_writer_doc::props::Align;
 use add_writer_engine::Session;
+use craft::ui::dialog::{DialogId, HeldOk};
+use egui_kittest::kittest::{NodeT, Queryable};
+use serde_json::{Value as Json, json};
 
 use super::bookmarks::bookmark_names;
 use super::find::goto_page;
@@ -1522,7 +1522,12 @@ fn the_custom_properties_dialog_cancel_changes_nothing_and_refuses_bad_names() {
 fn the_custom_properties_dialog_leaves_imported_non_text_properties_alone() {
     let mut app = app_with("Report body");
     let _ = app.run("file.properties", json!({"custom": {"Status": "draft"}}));
-    app.session.doc.custom_props.push(add_writer_doc::CustomProp { name: "Count".into(), kind: "i4".into(), value: "7".into(), ..Default::default() });
+    app.session.doc.custom_props.push(add_writer_doc::CustomProp {
+        name: "Count".into(),
+        kind: "i4".into(),
+        value: "7".into(),
+        ..Default::default()
+    });
     let mut h = custom_properties(app);
     assert!(h.query_by_label("Count = 7").is_some(), "the imported property is listed");
     // Add with its name is refused rather than replacing it with text.

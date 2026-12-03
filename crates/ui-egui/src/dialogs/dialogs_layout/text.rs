@@ -8,6 +8,7 @@ use craft::ui::display::Text;
 use craft::ui::layout_components::Stack;
 use craft::ui::list::{List, ListRow};
 // PLAN: assumed `FormButtons` re-exported beside `FormCx` (dialogs-w5)
+use add_writer_doc::section::LineNumberRestart;
 use craft::ui::patterns::form_dialogs::{FormButtons, FormCx};
 use craft::ui::runtime::env::{Label, LengthUnits};
 use craft::ui::sections::{DialogRole, FooterButton};
@@ -15,7 +16,6 @@ use craft::ui::text::{NamedOr, NumberName};
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::section::LineNumberRestart;
 
 use super::{WordApp, count_field, length_field, named_field, number_or_zero, points};
 use crate::dialogs::host::{Asks, Filed, WordForm};

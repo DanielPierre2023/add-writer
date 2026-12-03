@@ -6,13 +6,13 @@
 //! text box's outlines are bent by [`Warp`] before that. Blurs are approximated with
 //! [`add_writer_doc::effects::bands`], as for shapes.
 
-use kurbo::{Affine, BezPath, PathEl, Point, Shape};
 use add_writer_doc::effects::Shadow;
 use add_writer_doc::props::Rgb;
 use add_writer_doc::resolve::ResolvedChar;
 use add_writer_doc::wordart::{TextEffects, TextFill, TextOutline, TextWarp};
 use add_writer_fonts::FaceRef;
 use add_writer_geom::Rect;
+use kurbo::{Affine, BezPath, PathEl, Point, Shape};
 
 use crate::display::Paint;
 

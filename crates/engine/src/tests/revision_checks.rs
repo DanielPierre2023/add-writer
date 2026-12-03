@@ -1,9 +1,9 @@
 //! #1329: table deletion, Change Case and field unlink respect locked content controls and
 //! Track Changes (Reject All restores what they changed).
 
-use serde_json::{Value, json};
 use add_writer_doc::para::{InlineObject, OBJ};
 use add_writer_doc::{Pos, StoryRef, Table};
+use serde_json::{Value, json};
 
 use crate::{Selection, Session};
 

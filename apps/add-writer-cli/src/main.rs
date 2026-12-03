@@ -10,8 +10,8 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use serde_json::{Value, json};
 use add_writer_engine::{CmdError, Session};
+use serde_json::{Value, json};
 
 const USAGE: &str = "\
 add-writer-cli — ADD Writer from the command line

@@ -7,11 +7,11 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
+use add_writer_fonts::FontFace;
+use add_writer_fonts::color::{BitmapBytes, ColorGlyph, ColorOp, ColorPaint, CompositeMode, Extend, GlyphColor, Stop};
 use vello_cpu::kurbo::{self, Affine, Point, Rect, Shape};
 use vello_cpu::peniko;
 use vello_cpu::{Pixmap, RenderContext};
-use add_writer_fonts::FontFace;
-use add_writer_fonts::color::{BitmapBytes, ColorGlyph, ColorOp, ColorPaint, CompositeMode, Extend, GlyphColor, Stop};
 
 /// A colour glyph ready to draw: COLR ops, or a decoded bitmap and where it goes (font units, y
 /// down from the pen position).

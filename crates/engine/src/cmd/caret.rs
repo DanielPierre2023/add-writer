@@ -1,8 +1,8 @@
 //! Caret movement and selection.
 
-use serde_json::Value;
 use add_writer_doc::{Pos, StoryRef};
 use add_writer_layout::ViewMode;
+use serde_json::Value;
 
 use super::{parse_pos, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

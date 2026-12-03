@@ -7,8 +7,8 @@
 //! closes the shown one, and quitting asks about every document with unsaved changes, one after
 //! another, each in its window.
 
-use serde_json::{Value, json};
 use add_writer_engine::DocInfo;
+use serde_json::{Value, json};
 
 use craft::ui::contract::Show as _;
 use craft::ui::menu::MenuItem;
@@ -286,9 +286,9 @@ pub(crate) fn switch_windows_menu(ui: &mut egui::Ui, app: &mut WordApp) {
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
     use add_writer_doc::StoryRef;
     use add_writer_engine::Session;
+    use serde_json::json;
 
     use crate::{Services, WordApp};
 

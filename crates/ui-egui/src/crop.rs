@@ -6,6 +6,9 @@
 //! the new size, so one undo step. Only unturned pictures: a turned one stays out of crop mode
 //! (status message).
 
+use add_writer_doc::Pos;
+use add_writer_doc::para::InlineObject;
+use add_writer_layout::DocLayout;
 use craft::behavior::geometry::CropBox;
 use craft::behavior::kurbo::{Point, Rect as DocRect};
 use craft::behavior::{CanvasView, EditEvent, Input, Metrics};
@@ -17,9 +20,6 @@ use craft::ui::runtime::env::Label;
 use craft::ui::style::{ComponentStyle, StyleCx};
 use egui::{Rect, Response, TextureId, Ui, pos2, vec2};
 use serde_json::{Value, json};
-use add_writer_doc::Pos;
-use add_writer_doc::para::InlineObject;
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 
@@ -294,9 +294,9 @@ pub(crate) fn show(app: &mut WordApp, ui: &mut Ui, layout: &DocLayout, body: &Pa
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
     use add_writer_doc::para::{InlineObject, OBJ};
     use add_writer_doc::{Document, Pos};
+    use serde_json::json;
 
     use super::*;
     use crate::WordApp;

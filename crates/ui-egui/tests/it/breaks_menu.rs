@@ -1,8 +1,8 @@
 //! The ribbon's Breaks menu: its controls carry a name, and each item inserts the break it says.
 
-use serde_json::json;
 use add_writer_engine::Session;
 use add_writer_ui_egui::{Services, WordApp};
+use serde_json::json;
 
 /// An ADD Writer window on the Layout tab, ready for ribbon clicks.
 fn layout_tab() -> egui_kittest::Harness<'static, WordApp> {

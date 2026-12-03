@@ -2,8 +2,8 @@
 //! document keeps its own text, selection, undo and find state, and work addressed to a document
 //! by id lands in that document whichever one is active.
 
-use serde_json::{Value, json};
 use add_writer_doc::StoryRef;
+use serde_json::{Value, json};
 
 use crate::Session;
 

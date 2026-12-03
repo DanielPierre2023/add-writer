@@ -11,11 +11,11 @@
 
 use std::collections::HashMap;
 
+use add_writer_engine::cmd::view::OtherWindow;
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::window::WindowId;
 use egui::{Rect, pos2, vec2};
 use serde_json::Value;
-use add_writer_engine::cmd::view::OtherWindow;
 
 use crate::WordApp;
 

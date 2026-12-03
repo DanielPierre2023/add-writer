@@ -1,6 +1,7 @@
 use super::common::menu_button;
 use super::{WordApp, json};
 use crate::colors::Target;
+use add_writer_doc::freeform::InkTool;
 use craft::behavior::IconId;
 use craft::keymap::CommandRef;
 use craft::menu::{RibbonGroup, RibbonRow};
@@ -10,7 +11,6 @@ use craft::ui::layout_components::Stack;
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::primitives::IconMark;
 use craft::ui::style::DataColor;
-use add_writer_doc::freeform::InkTool;
 
 pub(super) fn draw(row: &mut RibbonRow<'_>, app: &mut WordApp) {
     use add_writer_engine::cmd::draw::{DrawMode, lasso_selection};

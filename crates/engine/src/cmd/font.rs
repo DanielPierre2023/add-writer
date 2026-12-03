@@ -7,10 +7,10 @@
 //! embeds in PDFs like any other. Where it is kept between runs is [`FontDb::load_user_fonts`]'s
 //! folder (desktop); without one it lasts for the session (the web shell stores it itself).
 
-use serde_json::{Value, json};
 use add_writer_doc::Document;
 use add_writer_fonts::{FontDb, UserFont};
 use add_writer_layout::DocLayout;
+use serde_json::{Value, json};
 
 use crate::cmd::insert::base64_decode;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

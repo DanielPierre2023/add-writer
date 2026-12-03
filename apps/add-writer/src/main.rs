@@ -31,6 +31,7 @@ mod region;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock};
 
+use add_writer_engine::Session;
 use craft::automation::args::{ControlOptions, EnvNames, FlagNames, Source, control_port};
 use craft::automation::control::ControlChannel;
 use craft::dialogs::service::{FilePanels, FileService};
@@ -48,7 +49,6 @@ use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::embed;
 use craft::window::restore::{self, Store};
 use craft::window::system::SystemWindows;
-use add_writer_engine::Session;
 // PLAN: assumed `add_writer_ui_egui::prefs` is `pub mod prefs` (sh.A12, shell-w13); app-hub's list names the module without its visibility.
 use add_writer_ui_egui::{Services, WordApp, prefs::Prefs};
 

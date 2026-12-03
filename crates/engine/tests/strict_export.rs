@@ -1,9 +1,9 @@
 //! Strict export (#6005): `strict: true` on the PDF and PNG exports refuses an output that would
 //! silently lack something, before any byte is written; `file.strictReport` says what.
-use serde_json::{Value, json};
 use add_writer_doc::Document;
 use add_writer_engine::{CmdError, Session};
 use add_writer_fonts::FontDb;
+use serde_json::{Value, json};
 
 /// Code points in unassigned plane 4 that no face of the host covers (as the layout tests find them).
 fn uncovered_many(n: usize) -> Vec<char> {

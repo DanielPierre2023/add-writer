@@ -2,11 +2,11 @@
 //! GB/T 7714, GOST, SIST02), source manager, index, table of figures, cross-references, table
 //! of authorities, footnote options.
 
-use serde_json::{Value, json};
 use add_writer_doc::collate::{SortKey, heading_letter, sort_key};
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::props::{CharProps, TabAlign, TabLeader, TabStop};
 use add_writer_doc::{Block, Document, Paragraph, Path, Pos, Source, StoryRef};
+use serde_json::{Value, json};
 
 use super::references::FieldCode;
 use super::{delete_selection, sel_result};

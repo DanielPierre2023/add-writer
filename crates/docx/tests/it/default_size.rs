@@ -1,9 +1,9 @@
 //! The document default font size (`w:docDefaults/w:rPrDefault/w:rPr/w:sz`) across a save and
 //! reopen. An unset default is resolved as `DEFAULT_FONT_SIZE`; the writer must say so, because
 //! the reader reads an omitted size as 10 pt.
-use std::sync::Arc;
 use add_writer_doc::Document;
 use add_writer_doc::props::{CharProps, DEFAULT_FONT_SIZE};
+use std::sync::Arc;
 fn resolved(d: &Document) -> f32 {
     d.styles.resolve_char(None, &CharProps::default()).size
 }

@@ -3,12 +3,12 @@
 //! The selected object is the first picture/shape inside the selection (or right before the
 //! caret). Picture adjustments re-encode the bitmap (originals are kept for Reset Picture).
 
-use serde_json::{Value, json};
 use add_writer_doc::graphic::GraphicKind;
 use add_writer_doc::para::{Float, InlineObject, Wrap, WrapText};
 use add_writer_doc::props::{Rgb, TextVert, VAlign};
 use add_writer_doc::{Pos, StoryRef, TextBody};
 use add_writer_geom::Spin;
+use serde_json::{Value, json};
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

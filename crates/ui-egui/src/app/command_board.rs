@@ -382,10 +382,10 @@ impl WordApp {
 
 #[cfg(test)]
 mod tests {
+    use add_writer_engine::Session;
     use craft::behavior::{EditEvent, EditEvents, GestureId, Mixed};
     use craft::ui::runtime::commands::{CommandRef, FirePhase, FireSource, Fired};
     use craft::ui::runtime::frame::FrameOutput;
-    use add_writer_engine::Session;
 
     use super::{WordApp, json};
 

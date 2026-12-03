@@ -8,6 +8,7 @@ use craft::ui::form::Field;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::notices::{Notice, NoticeLayout};
 // PLAN: assumed FormButtons (dialogs-w5)
+use add_writer_engine::cmd::references::FieldCode;
 use craft::ui::patterns::form_dialogs::{FormButtons, FormCx};
 use craft::ui::pickers::Select;
 use craft::ui::runtime::env::Label;
@@ -16,7 +17,6 @@ use craft::ui::text::{NumberField, TextField};
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_engine::cmd::references::FieldCode;
 
 use super::sample::{LEADERS, leader_char, sample_card};
 use crate::WordApp;

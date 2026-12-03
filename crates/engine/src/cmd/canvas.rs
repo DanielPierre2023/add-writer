@@ -10,9 +10,9 @@
 //! Format, Size, Rotate, Alt Text, Delete, Cut and Copy then act on that member, and Move or
 //! Resize and Nudge move it inside the canvas. The canvas stays the selection in the text.
 
-use serde_json::{Value, json};
 use add_writer_doc::para::{CanvasStyle, Float, GroupChild, InlineObject, MAX_GROUP_CHILDREN};
 use add_writer_doc::{PartKind, Pos, StoryRef};
+use serde_json::{Value, json};
 
 use super::objects::object_selection;
 use super::{delete_selection, sel_result};
@@ -621,7 +621,11 @@ mod tests {
         // Pasted outside the canvas, the copied member is a shape of its own in the text.
         s.run("edit.paste", &json!({})).unwrap();
         let para = s.doc.body.first().and_then(|b| b.as_para()).unwrap();
-        assert!(matches!(para.objects.last(), Some(InlineObject::Shape { kind: add_writer_doc::para::ShapeKind::Ellipse, .. })), "{:?}", para.objects);
+        assert!(
+            matches!(para.objects.last(), Some(InlineObject::Shape { kind: add_writer_doc::para::ShapeKind::Ellipse, .. })),
+            "{:?}",
+            para.objects
+        );
     }
 
     #[test]

@@ -8,6 +8,9 @@
 //! Ink Replay (`draw.replay`) hides the ink on the pages and draws the strokes again here, one
 //! after another in the order they were drawn, with a bar of controls at the bottom.
 
+use add_writer_doc::freeform::{InkTool, MAX_POINTS};
+use add_writer_engine::cmd::draw::DrawMode;
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::{BezPath, Point};
 use craft::behavior::overlay::{Align, Side};
 use craft::behavior::{CancelReason, Cursor, CursorIcon, IconId, Metrics, Sense};
@@ -26,9 +29,6 @@ use craft::ui::runtime::motion::Animate;
 use craft::ui::style::{ComponentStyle, DataColor, StyleCx, SurfaceKind};
 use egui::{Align2, Color32, Pos2, Response, Ui, Vec2};
 use serde_json::json;
-use add_writer_doc::freeform::{InkTool, MAX_POINTS};
-use add_writer_engine::cmd::draw::DrawMode;
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 

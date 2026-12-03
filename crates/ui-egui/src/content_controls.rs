@@ -2,6 +2,9 @@
 //! control in Design Mode), check boxes that tick on click, and the list or calendar of a
 //! drop-down, combo box or date picker. Everything ends in a `developer.*` command.
 
+use add_writer_doc::Pos;
+use add_writer_doc::control::{ControlKind, ControlRange};
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::Point;
 use craft::behavior::{CursorIcon, HitLevel, HitPriority, HitShape, Metrics, PartKey, PartRef, PointerButton, PressPhase, Sense};
 use craft::pages::ui::PageBody;
@@ -19,9 +22,6 @@ use craft::ui::runtime::env::{Env, Label};
 use craft::ui::style::{ComponentStyle, StyleColor, StyleCx, TypeRole};
 use egui::{CornerRadius, Rect, Response, Ui, Vec2, pos2, vec2};
 use serde_json::json;
-use add_writer_doc::Pos;
-use add_writer_doc::control::{ControlKind, ControlRange};
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 

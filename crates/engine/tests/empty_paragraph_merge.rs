@@ -1,8 +1,8 @@
-use serde_json::{Value, json};
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Document, Path, Pos, StoryRef};
 use add_writer_engine::{Selection, Session};
 use add_writer_layout::outline;
+use serde_json::{Value, json};
 
 /// Dispatch an engine command and report its ID if it fails.
 fn run(s: &mut Session, id: &str, params: Value) {

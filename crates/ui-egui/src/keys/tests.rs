@@ -1072,7 +1072,8 @@ fn a_refused_delete_surrounding_keeps_formatting_backspace_carried() {
 /// Selects a body range, wraps it in a rich-text content control with `tag`, and sets its
 /// placeholder.
 fn wrap_in_control(h: &mut H, start: usize, end: usize, tag: &str, placeholder: &str) {
-    h.state_mut().session.sel = add_writer_engine::Selection { anchor: add_writer_doc::Pos::body(0, start), focus: add_writer_doc::Pos::body(0, end) };
+    h.state_mut().session.sel =
+        add_writer_engine::Selection { anchor: add_writer_doc::Pos::body(0, start), focus: add_writer_doc::Pos::body(0, end) };
     run(h, "developer.richText", json!({"tag": tag}));
     run(h, "developer.properties", json!({"control": tag, "placeholder": placeholder}));
 }

@@ -3247,7 +3247,7 @@ fn web_save_keeps_the_opened_word_format() {
     doc.passthrough.insert("word/vbaData.xml".into(), std::sync::Arc::new(b"<wne:vbaSuppData/>".to_vec()));
     // The docx reader's list of parts the project relates to (add_writer_docx VBA_RELATED).
     let related = "http://schemas.microsoft.com/office/2006/relationships/wordVbaData\tword/vbaData.xml\tapplication/vnd.ms-word.vbaData+xml\n";
-    doc.passthrough.insert("add-writer:vbaProject.related".into(), std::sync::Arc::new(related.as_bytes().to_vec()));
+    doc.passthrough.insert("wordcraft:vbaProject.related".into(), std::sync::Arc::new(related.as_bytes().to_vec()));
     let files = Arc::new(ScriptedFiles::new().in_browser().saving_suggested());
     let mut a = app_over(Session::new(doc), files.clone());
     let last_save = || saved(&files).pop().map(|(request, bytes)| (request.file_name.unwrap_or_default(), bytes)).unwrap();
@@ -3633,8 +3633,8 @@ fn f11_and_escape_toggle_full_screen() {
 /// does not announce a control that cannot be activated.
 #[test]
 fn the_full_screen_button_reports_the_commands_own_enabled_state() {
-    use egui_kittest::kittest::{NodeT, Queryable};
     use add_writer_engine::{CommandSpec, Registry};
+    use egui_kittest::kittest::{NodeT, Queryable};
 
     // The browser build's reason for refusing full screen, forced here so the test says
     /// something on every platform.

@@ -7,12 +7,12 @@
 //! restrictions forbid outright, and while exceptions exist [`outside_unchanged`] checks after the
 //! command that nothing outside them changed (the command is rolled back otherwise).
 
-use serde_json::{Value, json};
-use std::collections::HashSet;
-use std::sync::Arc;
 use add_writer_doc::para::{InlineObject, OBJ};
 use add_writer_doc::props::{CellProps, CharProps, RowProps, TableProps};
 use add_writer_doc::{Block, Blocks, Document, Path, PermRange, Pos, StoryRef};
+use serde_json::{Value, json};
+use std::collections::HashSet;
+use std::sync::Arc;
 
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
 

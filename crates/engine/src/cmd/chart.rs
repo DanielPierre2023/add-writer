@@ -8,11 +8,11 @@
 
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use add_writer_doc::chart::{ChartAxis, ChartSeries, ChartSpec, ChartType, LegendPos, MAX_POINTS, MAX_SERIES, value_axis};
 use add_writer_doc::graphic::{Graphic, GraphicKind};
 use add_writer_doc::para::{Float, InlineObject};
 use add_writer_doc::props::Rgb;
+use serde_json::{Value, json};
 
 use super::objects::selected;
 use super::{delete_selection, sel_result};

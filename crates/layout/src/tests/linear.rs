@@ -320,7 +320,8 @@ fn balloons_for_many_authors_lay_out_in_linear_time() {
     let doc = |n: usize| {
         let mut d = Document::from_text(&"word ".repeat(n));
         for i in (0..n).rev() {
-            let part = d.add_part(add_writer_doc::PartKind::Comment, vec![add_writer_doc::para_block(Paragraph::with_text("c", CharProps::default()))]);
+            let part =
+                d.add_part(add_writer_doc::PartKind::Comment, vec![add_writer_doc::para_block(Paragraph::with_text("c", CharProps::default()))]);
             let id = u32::try_from(i).unwrap();
             d.comments.insert(id, add_writer_doc::Comment { author: format!("Author {i}"), part, ..Default::default() });
             let p = CharProps::default();

@@ -2,6 +2,8 @@
 //! selected paragraphs, with its OK held until `para.set` has run, so a failing command keeps the
 //! dialog open with the reason.
 
+use add_writer_doc::props::{Align, LineSpacing as DocSpacing, ParaProps};
+use add_writer_doc::resolve::ResolvedPara;
 use craft::text::ui::DocUnit;
 use craft::text::ui::character::{
     AsianTypography, LineBreakOptions, LineSpacing, ParagraphAlign, ParagraphDialog, ParagraphDirection, ParagraphFormat, ParagraphTab, SpacingKind,
@@ -10,8 +12,6 @@ use craft::text::ui::character::{
 use craft::ui::dialog::DialogId;
 use craft::ui::runtime::env::Label;
 use serde_json::{Map, Value, json};
-use add_writer_doc::props::{Align, LineSpacing as DocSpacing, ParaProps};
-use add_writer_doc::resolve::ResolvedPara;
 
 use super::host::{DialogHooks, Keyed, Settle, open_with};
 use crate::WordApp;

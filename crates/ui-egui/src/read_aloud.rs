@@ -5,6 +5,7 @@
 //! While reading, the caret follows the sentence being spoken (so stopping leaves it where
 //! reading stopped) and the sentence is highlighted on the page.
 
+use add_writer_engine::speech::{MAX_RATE, MIN_RATE, State};
 use craft::behavior::IconId;
 use craft::theme::TypeRole;
 use craft::theme::variant::Tone;
@@ -19,7 +20,6 @@ use craft::ui::notices::Notice;
 use craft::ui::value_drag::Slider;
 use egui::{Align2, Ui, vec2};
 use serde_json::json;
-use add_writer_engine::speech::{MAX_RATE, MIN_RATE, State};
 
 use crate::WordApp;
 

@@ -1,3 +1,5 @@
+use add_writer_doc::StyleKind;
+use add_writer_engine::cmd::references::FieldCode;
 use craft::behavior::{Mixed, Selection, SelectionChange, keyed};
 use craft::ui::buttons::Button;
 use craft::ui::choice::Checkbox;
@@ -14,8 +16,6 @@ use craft::ui::text::NumberField;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::StyleKind;
-use add_writer_engine::cmd::references::FieldCode;
 
 use super::index::{body_field, leaders};
 use super::labels::caption_labels;

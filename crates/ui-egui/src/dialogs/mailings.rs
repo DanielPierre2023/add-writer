@@ -1,5 +1,6 @@
 use std::cell::RefCell;
 
+use add_writer_engine::cmd::mailings::{FilterOp, FilterRule, SortKey};
 use craft::behavior::{ColumnWidth, EditEvent, IconId, keyed};
 use craft::table::ui::{
     Condition, ConditionBuilder, ConditionFields, ConditionGroup, ConditionItem, ConditionKind, ConditionLayout, ConditionValue, Join, Match,
@@ -20,7 +21,6 @@ use craft::ui::table::Table;
 use craft::ui::text::TextField;
 use serde::Serialize;
 use serde_json::{Value, json};
-use add_writer_engine::cmd::mailings::{FilterOp, FilterRule, SortKey};
 
 use super::host::{DialogHooks, Settle, open_with};
 use crate::WordApp;

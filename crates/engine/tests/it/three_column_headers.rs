@@ -1,8 +1,8 @@
 //! #2197: three-column header/footer presets are editable, borderless tables.
-use serde_json::json;
 use add_writer_doc::props::Align;
 use add_writer_doc::{Block, Document, Path, Pos, StoryRef, Table};
 use add_writer_engine::Session;
+use serde_json::json;
 
 fn table(doc: &Document, story: StoryRef) -> &Table {
     let Block::Table(table) = &*doc.story(story).unwrap()[0] else { panic!("three columns must be a table") };

@@ -1,7 +1,7 @@
 //! Round-trip tests: build documents programmatically → write → read → compare.
 
-use std::sync::Arc;
 use add_writer_doc::fill::Fill;
+use std::sync::Arc;
 
 use add_writer_doc::numbering::ListKind;
 use add_writer_doc::para::{Anchor, Float, FloatAlign, NoteKind, ShapeKind, Wrap};
@@ -2292,7 +2292,11 @@ fn rotation_and_flips_round_trip() {
         float: Float { rot: 45.0, ..square },
         ch_w: 120.0,
         ch_h: 60.0,
-        children: vec![add_writer_doc::para::GroupChild { x: 0.0, y: 0.0, obj: shape(ShapeKind::Ellipse, Float { rot: 10.0, ..Default::default() }) }],
+        children: vec![add_writer_doc::para::GroupChild {
+            x: 0.0,
+            y: 0.0,
+            obj: shape(ShapeKind::Ellipse, Float { rot: 10.0, ..Default::default() }),
+        }],
         canvas: None,
     };
     let mut p = Paragraph::with_text("turned ", CharProps::default());

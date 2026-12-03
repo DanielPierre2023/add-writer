@@ -3,12 +3,12 @@
 
 use std::collections::BTreeMap;
 
-use serde_json::{Value, json};
 use add_writer_doc::collate::{SortKey, heading_letter, sort_key};
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::props::{CharProps, TabAlign, TabLeader, TabStop};
 use add_writer_doc::section::SectionStart;
 use add_writer_doc::{Block, Paragraph, Path, Pos, StoryRef};
+use serde_json::{Value, json};
 
 use super::references::{FieldCode, field_arg, leader, page_at, page_formats, page_text};
 use super::sel_result;

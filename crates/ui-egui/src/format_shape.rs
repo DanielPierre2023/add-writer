@@ -8,6 +8,11 @@ use craft::behavior::{EditEvents, Mixed, Value};
 use craft::color_ui::gradient::{ColorStop, GradientStops, StopRows, StopRules};
 use craft::color_ui::ui::gradient::{GradientEditor, StopRef};
 // PLAN: assumed craft::draw::ui exports these (ch.C15)
+use add_writer_doc::Rgb;
+use add_writer_doc::fill::{Fill, Gradient, GradientKind, PathShape};
+use add_writer_doc::para::InlineObject;
+use add_writer_doc::wordart::GradStop;
+use add_writer_engine::cmd::shape_fill::{self, LINEAR_DIRECTIONS, PATH_DIRECTIONS};
 use craft::draw::ui::{FocusOutline, GradientGroup, GradientItem, GradientPalette, GradientRef, GradientStyle, GradientTile};
 use craft::theme::Srgba;
 use craft::theme::variant::Tone;
@@ -27,11 +32,6 @@ use craft::ui::sections::{HeaderStrength, Section};
 use craft::ui::text::NumberField;
 use egui::{Ui, pos2};
 use serde_json::json;
-use add_writer_doc::Rgb;
-use add_writer_doc::fill::{Fill, Gradient, GradientKind, PathShape};
-use add_writer_doc::para::InlineObject;
-use add_writer_doc::wordart::GradStop;
-use add_writer_engine::cmd::shape_fill::{self, LINEAR_DIRECTIONS, PATH_DIRECTIONS};
 
 use crate::WordApp;
 use crate::colors::{self, ColorFieldEmpty, Palette, Target, color_field};
@@ -703,10 +703,10 @@ fn gradient(app: &mut WordApp, ui: &mut Ui, g: &Gradient) {
 #[cfg(test)]
 mod tests {
     use crate::WordApp;
-    use egui_kittest::kittest::Queryable;
-    use serde_json::json;
     use add_writer_doc::fill::Fill;
     use add_writer_doc::para::InlineObject;
+    use egui_kittest::kittest::Queryable;
+    use serde_json::json;
 
     fn fill(app: &WordApp) -> Option<Fill> {
         match add_writer_engine::cmd::objects::selected(&app.session) {

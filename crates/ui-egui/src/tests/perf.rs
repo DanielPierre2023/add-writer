@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use craft::host::{Host, ManualJobs};
 use add_writer_doc::table::{Cell, Table};
 use add_writer_doc::{Block, Document, Path, StoryRef};
+use craft::host::{Host, ManualJobs};
 
 use crate::{Services, WordApp};
 

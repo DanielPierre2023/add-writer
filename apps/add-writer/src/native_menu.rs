@@ -1,8 +1,8 @@
 //! The macOS application menu uses the same About dialog as File › About.
 
+use add_writer_ui_egui::{WordApp, i18n};
 use craft::menu::{CommandRef, Gate, Item, ItemRole, Layout, LayoutOptions, Menu, MenuBar, MenuRole, NativeMenu, mac_layout};
 use serde_json::json;
-use add_writer_ui_egui::{WordApp, i18n};
 
 const APP_NAME: &str = "ADD Writer";
 const ABOUT: &str = "About ADD Writer";

@@ -7,11 +7,11 @@
 //! "params"}`) that fixes it, run with the caret at `pos` (or the object selected). The rules and
 //! their wording are our own; the contrast rule uses the WCAG 2 contrast ratio.
 
-use serde_json::{Value, json};
 use add_writer_doc::para::{InlineObject, OBJ};
 use add_writer_doc::props::{Rgb, TextColor, VMerge};
 use add_writer_doc::table::Table;
 use add_writer_doc::{Block, Document, Paragraph, Path, Pos, StoryRef};
+use serde_json::{Value, json};
 
 /// Most issues reported (a hostile document can't make the report huge).
 const MAX_ISSUES: usize = 500;
@@ -257,9 +257,9 @@ pub fn contrast_ratio(a: Rgb, b: Rgb) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
     use add_writer_doc::Document;
     use add_writer_doc::props::Rgb;
+    use serde_json::json;
 
     use crate::Session;
 

@@ -1,6 +1,6 @@
-use serde_json::json;
 use add_writer_doc::Document;
 use add_writer_layout::display::{DisplayOptions, Draw, page_display};
+use serde_json::json;
 
 use crate::Session;
 
@@ -1128,8 +1128,8 @@ mod spelling_navigation_tests {
 /// All / Reject All and whole-table selection resolution must preserve the table shell.
 #[test]
 fn preexisting_table_with_redlined_cell_content_preserves_table_shell() {
-    use std::sync::Arc;
     use add_writer_doc::{Block, CharProps, Paragraph, Path, Pos, Revision, RevisionKind, StoryRef, table::Table};
+    use std::sync::Arc;
 
     struct Cleanup(std::path::PathBuf);
     impl Drop for Cleanup {

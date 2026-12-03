@@ -10,6 +10,8 @@
 //! at the pointer, so the list of parts is the pointer's), and the part takes the press, the cursor and the
 //! drag. A ruler drag ends in [`ruler_params`] and shows the same preview.
 
+use add_writer_engine::cmd::table_resize::{self, Edge, Plan, ResizeTarget, Share};
+use add_writer_layout::DocLayout;
 use craft::behavior::kurbo::Point;
 use craft::behavior::{CursorIcon, HitLevel, HitPriority, Metrics, PartKey, PointerButton, PressPhase, Sense};
 use craft::keymap::Mods;
@@ -19,8 +21,6 @@ use craft::ui::primitives::{PaintShape, StrokeWidth};
 use craft::ui::style::{ComponentStyle, StyleColor, StyleCx};
 use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2};
 use serde_json::{Value, json};
-use add_writer_engine::cmd::table_resize::{self, Edge, Plan, ResizeTarget, Share};
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 

@@ -542,9 +542,8 @@ mod tests {
     fn has_leftover(a: &[MNode]) -> bool {
         a.iter().any(|n| match n {
             MNode::Run(r) => r.text.contains('⬚') || r.text.contains('▒') || r.text.contains('┬') || r.text.contains('┴'),
-            other => {
-                (0..add_writer_doc::math_edit::child_count(other)).any(|c| add_writer_doc::math_edit::child(other, c).is_some_and(|x| has_leftover(x)))
-            }
+            other => (0..add_writer_doc::math_edit::child_count(other))
+                .any(|c| add_writer_doc::math_edit::child(other, c).is_some_and(|x| has_leftover(x))),
         })
     }
 

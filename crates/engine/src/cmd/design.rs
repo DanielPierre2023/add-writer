@@ -1,9 +1,9 @@
 //! Design tab: themes, style sets, colours, fonts, paragraph spacing, watermark, page colour, borders.
 
-use serde_json::{Value, json};
-use std::sync::Arc;
 use add_writer_doc::props::{Border, BorderStyle, Borders, CharProps, LineSpacing, Rgb, TextColor};
 use add_writer_doc::{Watermark, styles};
+use serde_json::{Value, json};
+use std::sync::Arc;
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

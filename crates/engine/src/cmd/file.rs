@@ -1,8 +1,8 @@
 //! File tab (Backstage): new, open, save, export, print, properties; document inspection.
 
+use add_writer_doc::{Block, Document, StoryRef};
 use serde_json::{Value, json};
 use std::sync::Arc;
-use add_writer_doc::{Block, Document, StoryRef};
 
 use super::{pos_json, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

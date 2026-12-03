@@ -1,11 +1,11 @@
 use super::super::{PlacedInk, ink_on};
 use crate::Session;
-use std::sync::Arc;
 use add_writer_doc::freeform::{Freeform, InkTool};
 use add_writer_doc::para::{Float, InlineObject, OBJ, ShapeKind, Wrap};
 use add_writer_doc::{CharProps, Document, Paragraph, Path, Pos, StoryRef, para_block};
 use add_writer_geom::{Rect, Spin};
 use add_writer_layout::{DocLayout, Page, Placed};
+use std::sync::Arc;
 
 fn stroke(order: u32) -> InlineObject {
     InlineObject::Shape {

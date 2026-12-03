@@ -17,14 +17,14 @@ use craft::pages::ui::{GoTo, MarkArea, MarkKind, PageBody, PageView, PageViewSta
 use craft::ui::canvas::{Autoscroll, ContextSource, MiddleButton, NavigationOptions, ToolHost, ToolHostResponse, ToolPass, WheelScheme};
 use craft::ui::contract::Show as _;
 
+use add_writer_doc::{PartKind, Pos, StoryRef};
+use add_writer_layout::display::CommentDisplay;
+use add_writer_layout::{DocLayout, Page, Placed};
 use craft::ui::runtime::env::Env;
 use craft::ui::runtime::focus::{self, EditSet, FocusTarget};
 use craft::ui::style::DataColor;
 use egui::{Color32, Pos2, Rect, Ui, pos2, vec2};
 use serde_json::json;
-use add_writer_doc::{PartKind, Pos, StoryRef};
-use add_writer_layout::display::CommentDisplay;
-use add_writer_layout::{DocLayout, Page, Placed};
 
 use crate::WordApp;
 

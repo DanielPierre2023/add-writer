@@ -2,6 +2,7 @@
 //! Symbol dialog), its font (in the app's Font dialog) and its alignment, with a preview. It
 //! ends in one command, `para.defineBullet`, so agents get the same result without the dialog.
 
+use add_writer_doc::props::Align;
 use craft::ui::buttons::Button;
 use craft::ui::choice::{Radio, RadioGroup};
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, clicked};
@@ -16,7 +17,6 @@ use craft::ui::runtime::env::Label;
 use egui::{Color32, Rect, Ui, pos2, vec2};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::props::Align;
 
 use super::dialogs_insert::symbol::SymbolRequest;
 use super::font::FontRequest;
@@ -268,8 +268,8 @@ mod tests {
     use super::*;
     use crate::dialogs::host::FormHost;
     use crate::dialogs::host::testing::{confirm, harness};
-    use egui_kittest::kittest::Queryable;
     use add_writer_engine::Session;
+    use egui_kittest::kittest::Queryable;
 
     fn app_with_bullet() -> WordApp {
         let mut a = WordApp::new(Session::new(add_writer_doc::Document::from_text("One\nTwo")), crate::Services::default());

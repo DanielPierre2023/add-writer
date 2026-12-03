@@ -8,9 +8,9 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
+use add_writer_ui_egui::prefs::{Prefs, import_legacy_window, legacy_ui_json};
 use craft::settings::{LegacyFile, LoadReport, Location, OpenOptions, SettingsStore, SharedSettings, Source};
 use craft::window::restore::Store;
-use add_writer_ui_egui::prefs::{Prefs, import_legacy_window, legacy_ui_json};
 
 /// The most of an old `ui.json` read for its window entry; the file is a few kilobytes.
 const LEGACY_LIMIT: u64 = 8 << 20;

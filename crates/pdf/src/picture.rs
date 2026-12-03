@@ -4,9 +4,9 @@ use super::{
     Arc, Fill, FillRule, Image, LineCap, LineJoin, NormalizedF32, Path, PathBuilder, Picture, PlacedItem, Rect, Size, Stroke, StrokeDash, Surface,
     Transform, krilla, rgb,
 };
+use add_writer_doc::picfx::PicFx;
 use craft_metafile::Item;
 use kurbo::Shape as _;
-use add_writer_doc::picfx::PicFx;
 
 /// Largest picture side we embed (pixels).
 const MAX_IMAGE_SIDE: u32 = 30_000;

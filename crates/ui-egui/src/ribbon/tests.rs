@@ -2,10 +2,10 @@ use super::arrange::group_menu_command;
 use super::language::{PROOFING_LANGUAGES, caret_language, language_checks, language_name};
 use super::tabs::contextual_tabs;
 use crate::WordApp;
+use add_writer_engine::Session;
 use egui::vec2;
 use egui_kittest::kittest::{By, NodeT, Queryable};
 use serde_json::{Value, json};
-use add_writer_engine::Session;
 
 type Harness = egui_kittest::Harness<'static, WordApp>;
 
@@ -654,7 +654,8 @@ fn picture_format_leaves_a_tiny_picture_alone() {
 fn align_menu_reaches_left_and_right_not_just_center() {
     let mut a = crate::WordApp::new(Session::new(add_writer_doc::Document::new()), crate::Services::default());
     a.run("insert.picture", json!({"data": png_data()})).unwrap();
-    let frame = |a: &crate::WordApp| add_writer_engine::cmd::objects::selected(&a.session).and_then(|(_, o)| o.frame().map(|(_, _, f)| (f.wrap, f.x)));
+    let frame =
+        |a: &crate::WordApp| add_writer_engine::cmd::objects::selected(&a.session).and_then(|(_, o)| o.frame().map(|(_, _, f)| (f.wrap, f.x)));
     assert!(matches!(frame(&a), Some((add_writer_doc::para::Wrap::Inline, _))), "a freshly inserted picture is inline");
     let mut h = tab_harness(a, "Picture Format");
     click_button(&mut h, "Align");

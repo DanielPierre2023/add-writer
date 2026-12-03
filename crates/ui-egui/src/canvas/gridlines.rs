@@ -170,7 +170,11 @@ pub(in crate::canvas) fn gridline_cells(page: &Page, all: bool, editing: Option<
 /// [`gridline_cells`] minus the parts a printed border already draws. Word shows gridlines only
 /// where a cell has no border; drawn over a border, the thin blue guide tinted every bordered
 /// table blue and made its lines look uneven when zoomed out (#5967).
-pub(in crate::canvas) fn gridline_segments(page: &Page, all: bool, editing: Option<StoryRef>) -> Vec<(add_writer_geom::Point, add_writer_geom::Point)> {
+pub(in crate::canvas) fn gridline_segments(
+    page: &Page,
+    all: bool,
+    editing: Option<StoryRef>,
+) -> Vec<(add_writer_geom::Point, add_writer_geom::Point)> {
     use add_writer_geom::Point;
     // A rule this close to a cell edge (points) is drawn on it.
     const ON_EDGE: f32 = 0.25;

@@ -12,10 +12,10 @@
 use std::sync::mpsc::Sender;
 use std::time::Instant;
 
-use craft::automation::control::{ControlChannel, ControlRequest};
-use serde_json::{Value, json};
 use add_writer_engine::Session;
 use add_writer_ui_egui::{Services, WordApp};
+use craft::automation::control::{ControlChannel, ControlRequest};
+use serde_json::{Value, json};
 
 static READY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -74,9 +74,11 @@ fn main() {
         );
     // PLAN(app-hub): craft-ui `testing` feature and craft-automation in dev-dependencies
     // PLAN(shell-w11): assumed `add_writer_ui_egui::ui_fonts` and `i18n::Lang::EN`
-    if let Err(error) =
-        craft::ui::shell::embed::install(&h.ctx, craft::ui::testing::install_spec(), &add_writer_ui_egui::ui_fonts(add_writer_ui_egui::i18n::Lang::EN))
-    {
+    if let Err(error) = craft::ui::shell::embed::install(
+        &h.ctx,
+        craft::ui::testing::install_spec(),
+        &add_writer_ui_egui::ui_fonts(add_writer_ui_egui::i18n::Lang::EN),
+    ) {
         eprintln!("installing the UI runtime failed: {error:?}");
         std::process::exit(1);
     }

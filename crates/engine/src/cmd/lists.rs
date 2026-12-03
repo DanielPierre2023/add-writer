@@ -3,12 +3,12 @@
 //! format, style, start, restart rule, linked paragraph style, alignment, indents, what follows
 //! the number and the number's font.
 
-use serde_json::{Value, json};
-use std::sync::Arc;
 use add_writer_doc::StoryRef;
 use add_writer_doc::numbering::{Level, LevelSuffix, ListKind, levels_for};
 use add_writer_doc::props::{Align, NumRef, Rgb, TextColor};
 use add_writer_doc::section::NumFormat;
+use serde_json::{Value, json};
+use std::sync::Arc;
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
@@ -443,9 +443,9 @@ fn touch_where(s: &mut Session, f: &dyn Fn(&add_writer_doc::Paragraph) -> bool) 
 
 #[cfg(test)]
 mod tests {
-    use serde_json::json;
     use add_writer_doc::Document;
     use add_writer_layout::Placed;
+    use serde_json::json;
 
     use crate::Session;
 

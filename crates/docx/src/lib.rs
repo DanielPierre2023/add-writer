@@ -108,7 +108,12 @@ pub fn write_wordml2003(doc: &add_writer_doc::Document) -> Result<Vec<u8>, DocxE
 }
 
 /// Draw a chart.
-pub fn chart_items(spec: &add_writer_doc::chart::ChartSpec, theme: &[add_writer_doc::Rgb], w: f32, h: f32) -> Vec<add_writer_doc::graphic::GraphicItem> {
+pub fn chart_items(
+    spec: &add_writer_doc::chart::ChartSpec,
+    theme: &[add_writer_doc::Rgb],
+    w: f32,
+    h: f32,
+) -> Vec<add_writer_doc::graphic::GraphicItem> {
     let (Ok(shared_spec), Ok(shared_theme)) = (
         model_bridge::convert_ref::<_, craft_wordmodel::chart::ChartSpec>(spec),
         model_bridge::convert_ref::<_, Vec<craft_wordmodel::props::Rgb>>(theme),

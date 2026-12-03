@@ -1,10 +1,10 @@
 //! WordArt and connectors through the commands.
 
-use serde_json::json;
 use add_writer_doc::connector::{ConnEnd, ShapeExtra, ends};
 use add_writer_doc::para::{Anchor, Float, InlineObject, ShapeKind, Wrap};
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Document, Paragraph, Pos, StoryRef, para_block};
+use serde_json::json;
 
 use crate::Session;
 

@@ -4,6 +4,7 @@
 
 use std::borrow::Cow;
 
+use add_writer_doc::props::{Border, BorderStyle, Borders, Rgb, TabAlign, TabLeader, TabStop};
 use craft::behavior::{Mixed, SelectionChange, keyed};
 use craft::color_ui::ui::ColorPickerTab;
 use craft::pages::ui::table::{BorderEdges, EdgeKey, EdgeLook, EdgePicker, SampleArea};
@@ -23,7 +24,6 @@ use craft::ui::tabs::{Tab, TabKind, TabStrip};
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
-use add_writer_doc::props::{Border, BorderStyle, Borders, Rgb, TabAlign, TabLeader, TabStop};
 
 use super::host::{Asks, ChildAnswer, DialogHooks, Keyed, Settle, WordForm, open_form, open_with};
 use crate::WordApp;

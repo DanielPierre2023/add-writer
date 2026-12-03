@@ -4,12 +4,12 @@
 //! points, like the layout's; the app turns the pen and eraser on as canvas modes and sends each
 //! finished stroke or click here, so every stroke is one undo step.
 
-use serde_json::Value;
 use add_writer_doc::props::{HeightRule, VMerge};
 use add_writer_doc::table::{MAX_COLS, MAX_ROWS};
 use add_writer_doc::{Block, Cell, Path, Pos, StoryRef, Table, para_block};
 use add_writer_geom::Rect;
 use add_writer_layout::{DocLayout, Placed};
+use serde_json::Value;
 
 use super::sel_result;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

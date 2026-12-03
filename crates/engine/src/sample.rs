@@ -1,9 +1,9 @@
 //! Built-in sample documents and templates (original text, generated in code).
 
-use std::sync::Arc;
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::props::{Align, Border, BorderStyle, Borders, CharProps, NumRef, Rgb, TabAlign, TabLeader, TabStop, TextColor};
 use add_writer_doc::{Block, Document, ListKind, Paragraph, PartKind, Table, para_block};
+use std::sync::Arc;
 
 fn para(text: &str) -> Paragraph {
     Paragraph::with_text(text, CharProps::default())

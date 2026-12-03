@@ -393,7 +393,12 @@ pub(super) fn cover_page(s: &mut Session, v: &Value) -> CmdResult {
     let mut t =
         Paragraph::with_text(&title, CharProps { size: Some(44.0), color: Some(TextColor::Rgb(accent)), ..Default::default() }).styled("Title");
     t.props.borders = Some(add_writer_doc::props::Borders {
-        bottom: Some(add_writer_doc::props::Border { style: add_writer_doc::props::BorderStyle::Single, width: 2.0, color: Some(accent), space: 6.0 }),
+        bottom: Some(add_writer_doc::props::Border {
+            style: add_writer_doc::props::BorderStyle::Single,
+            width: 2.0,
+            color: Some(accent),
+            space: 6.0,
+        }),
         ..Default::default()
     });
     blocks.push(Block::Para(t));

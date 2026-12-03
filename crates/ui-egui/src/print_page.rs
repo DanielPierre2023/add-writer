@@ -7,6 +7,7 @@ mod preview;
 
 use std::sync::Arc;
 
+use add_writer_layout::DocLayout;
 use craft::theme::Variant;
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
@@ -23,7 +24,6 @@ use craft::ui::runtime::memory::Remember as _;
 use craft::ui::text::{NumberField, TextField};
 use egui::Ui;
 use serde_json::{Value, json};
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 

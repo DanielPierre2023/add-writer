@@ -1,3 +1,4 @@
+use add_writer_doc::props::Align;
 use craft::behavior::{IconId, keyed};
 use craft::menu::{CommandRef, RibbonGroup, RibbonRow};
 use craft::theme::variant::Tone;
@@ -12,7 +13,6 @@ use craft::ui::list::{ThumbAspect, ThumbSize};
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::primitives::{HAlign, TextRun};
 use craft::ui::tile_grid::{CaptionPlace, Tile, TileGrid};
-use add_writer_doc::props::Align;
 
 use super::common::{icon_only, menu_button};
 use super::underline::underline_menu;
@@ -505,11 +505,11 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
 mod tests {
     use crate::WordApp;
     use crate::test_harness::AppFrames as _;
+    use add_writer_engine::Session;
     use egui::accesskit::Role;
     use egui::vec2;
     use egui_kittest::kittest::{By, Queryable};
     use serde_json::json;
-    use add_writer_engine::Session;
 
     /// #7317: focusing a real ribbon control (`Bold` -> `Tab`) via keyboard shows its hint only
     /// after `tooltip::DELAY`, and hides it while a ribbon menu is open.

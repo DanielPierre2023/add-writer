@@ -1,10 +1,10 @@
 //! Right-to-left editing commands: paragraph direction, alignment as seen on the page, font
 //! commands on Persian text, arrow keys in bidirectional text, DOCX save and open.
 
-use serde_json::json;
-use std::sync::Arc;
 use add_writer_doc::props::Align;
 use add_writer_doc::{Pos, StoryRef};
+use serde_json::json;
+use std::sync::Arc;
 
 use crate::Session;
 

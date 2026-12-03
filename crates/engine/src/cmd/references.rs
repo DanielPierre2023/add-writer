@@ -1,11 +1,11 @@
 //! References tab: table of contents, footnotes/endnotes, captions; field updates.
 
-use serde_json::{Value, json};
 use add_writer_doc::numbering::{Counters, LevelSuffix};
 use add_writer_doc::para::{InlineObject, NoteKind, OBJ};
 use add_writer_doc::props::{CharProps, TabAlign, TabLeader, TabStop};
 use add_writer_doc::section::NumFormat;
 use add_writer_doc::{Block, Paragraph, PartKind, Path, Pos, StoryRef, para_block};
+use serde_json::{Value, json};
 
 use super::{delete_selection, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

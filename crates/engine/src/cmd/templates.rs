@@ -11,10 +11,10 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use add_writer_doc::Document;
 use add_writer_doc::numbering::{AbstractNum, Num};
 use add_writer_doc::styles::{Style, StyleKind};
+use serde_json::{Value, json};
 
 use super::para::touch_all;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};

@@ -37,11 +37,11 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::Mutex;
 
+use add_writer_ui_egui::{Services, WordApp};
 use craft::host::{FileError, Files, PendingPick, PickId, PickRequest, Picked, WriteIntent};
 use craft::platform::browser_files::BrowserFiles;
 use craft::platform::open::{DroppedFile, IntakeSender};
 use craft::web_host::web::{FileData, Host, Message};
-use add_writer_ui_egui::{Services, WordApp};
 
 /// The app id in the host messages (`add-writer:ready`).
 const APP: &str = "wordcraft";

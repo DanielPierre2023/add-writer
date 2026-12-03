@@ -1,7 +1,7 @@
 //! Explicit field refresh for headless conversions; ordinary conversion keeps cached results.
-use std::process::Command;
 use add_writer_doc::para::InlineObject;
 use add_writer_doc::{Document, Path, Pos, StoryRef};
+use std::process::Command;
 
 #[test]
 fn convert_refresh_is_opt_in() {

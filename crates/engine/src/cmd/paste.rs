@@ -10,9 +10,9 @@
 
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::{Block, Document, Paragraph};
+use serde_json::{Value, json};
 
 use super::{delete_selection, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

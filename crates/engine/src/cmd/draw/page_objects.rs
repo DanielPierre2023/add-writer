@@ -1,9 +1,9 @@
 //! Per-call object lookups for drawing-order page walks, which can revisit a paragraph's
 //! offsets out of text order. Scan only as far as the furthest requested object, once.
 
-use std::collections::HashMap;
 use add_writer_doc::para::OBJ;
 use add_writer_doc::{Document, InlineObject, Path, Pos, StoryRef};
+use std::collections::HashMap;
 
 #[derive(Default)]
 struct ParagraphObjects<'a> {

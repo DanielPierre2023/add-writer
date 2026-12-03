@@ -29,6 +29,8 @@
 
 use craft::ui::contract::{BodyCx, Props as _, ShowContainer as _, SizeLimits};
 // PLAN: assumed `craft::ui::runtime::env::WindowKey` is the facade path of ui-contract's `runtime/env/shell.rs` `WindowKey`.
+use add_writer_engine::WindowView;
+use add_writer_engine::cmd::view::OtherWindow;
 use craft::ui::runtime::env::WindowKey;
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
 use craft::ui::shell::DocumentWindow;
@@ -36,8 +38,6 @@ use craft::ui::style::StyleCx;
 use craft::window::{Document, WindowId, WindowList, WindowMenu};
 use egui::ViewportId;
 use serde_json::{Value, json};
-use add_writer_engine::WindowView;
-use add_writer_engine::cmd::view::OtherWindow;
 
 use crate::{WordApp, documents, window_geometry::MIN_SIZE, window_ui::WindowUi};
 

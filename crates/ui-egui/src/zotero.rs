@@ -9,8 +9,8 @@
 
 use std::sync::mpsc::{Receiver, Sender};
 
-use serde_json::{Value, json};
 use add_writer_zotero::{Bridge, Call, Command, Host};
+use serde_json::{Value, json};
 
 // PLAN: assumed `dialogs::host` is visible to `zotero` (dg.A1, dialogs-w13).
 use craft::ui::dialog::{DialogId, PromptChoice, StandardPrompt, dialog_id};
@@ -279,10 +279,10 @@ fn settle_question(app: &mut WordApp, _ctx: &egui::Context, id: DialogId) -> Set
 mod tests {
     use std::net::TcpListener;
 
-    use serde_json::{Value, json};
     use add_writer_doc::{Document, StoryRef};
     use add_writer_engine::Session;
     use add_writer_zotero::wire;
+    use serde_json::{Value, json};
 
     use crate::{Services, WordApp};
 

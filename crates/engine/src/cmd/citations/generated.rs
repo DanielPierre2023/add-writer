@@ -7,8 +7,8 @@ use super::{
     TabStop, Value, delete_selection, heading_letter, p, sel_result, sort_key,
 };
 use crate::cmd::references::{page_at, page_formats, page_text};
-use std::sync::Arc;
 use add_writer_doc::section::NumFormat;
+use std::sync::Arc;
 
 /// The TOC field for `references.tableOfFigures` (ECMA-376 §17.16.5.68): `\c "<label>"` lists the
 /// captions that label's SEQ field numbers, `\a "<label>"` lists them without their label and

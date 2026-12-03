@@ -1,7 +1,7 @@
 //! #1690, finding 3: malformed command IDs must never target another comment.
-use serde_json::{Value, json};
 use add_writer_doc::{Document, StoryRef};
 use add_writer_engine::{CmdError, Session};
+use serde_json::{Value, json};
 
 fn commented() -> Session {
     let mut s = Session::new(Document::new());

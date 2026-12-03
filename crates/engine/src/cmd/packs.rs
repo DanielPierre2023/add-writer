@@ -588,7 +588,9 @@ mod tests {
         let mut s = Session::new(add_writer_doc::Document::from_text(text));
         let eng = text.find("typography").unwrap();
         s.doc.format_range(&add_writer_doc::Pos::body(0, 0), &add_writer_doc::Pos::body(0, eng), &|c| c.lang = Some("lt-LT".into())).unwrap();
-        s.doc.format_range(&add_writer_doc::Pos::body(0, eng), &add_writer_doc::Pos::body(0, text.len()), &|c| c.lang = Some("en-US".into())).unwrap();
+        s.doc
+            .format_range(&add_writer_doc::Pos::body(0, eng), &add_writer_doc::Pos::body(0, text.len()), &|c| c.lang = Some("en-US".into()))
+            .unwrap();
         s.doc.settings.auto_hyphenation = true;
         s.relayout();
         let issues = s.run("review.issues", &json!({})).map(|v| v.to_string()).unwrap_or_default();
@@ -657,7 +659,8 @@ mod tests {
                 "{word}"
             );
         }
-        let messages = |lang| add_writer_proof::check_grammar_in("Ele disse que que viria .", lang).into_iter().map(|i| i.message).collect::<Vec<_>>();
+        let messages =
+            |lang| add_writer_proof::check_grammar_in("Ele disse que que viria .", lang).into_iter().map(|i| i.message).collect::<Vec<_>>();
         assert!(!messages(ProofLang::Pt).is_empty());
         assert_eq!(messages(pt_pt), messages(ProofLang::Pt), "Portugal text gets the Portuguese grammar checks");
     }

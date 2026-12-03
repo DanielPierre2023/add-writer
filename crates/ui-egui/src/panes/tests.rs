@@ -277,9 +277,9 @@ fn a_long_comment_card_keeps_its_buttons_and_the_next_card_in_view() {
 /// the same list still count (#3418).
 #[test]
 fn headings_show_their_list_numbers() {
-    use std::sync::Arc;
     use add_writer_doc::props::NumRef;
     use add_writer_doc::{CharProps, Document, ListKind, Paragraph, para_block};
+    use std::sync::Arc;
     let mut doc = Document::new();
     let num = Arc::make_mut(&mut doc.numbering).add_list(ListKind::Legal);
     let para = |text: &str, style: &str, level: Option<u8>| {

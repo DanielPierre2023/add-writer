@@ -1,6 +1,7 @@
 //! The Restrict Editing pane: formatting restrictions, editing restrictions and starting (or
 //! stopping) enforcement. Every action runs `review.restrict`.
 
+use add_writer_engine::Password;
 use craft::behavior::{ColumnKey, ColumnWidth, EditEvent, keyed};
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
@@ -19,7 +20,6 @@ use craft::ui::sections::{DialogRole, FooterBar, FooterButton, Section};
 use craft::ui::text::TextField;
 use egui::Ui;
 use serde_json::json;
-use add_writer_engine::Password;
 
 use crate::WordApp;
 

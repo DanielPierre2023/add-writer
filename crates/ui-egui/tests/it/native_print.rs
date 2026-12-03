@@ -1,4 +1,8 @@
 //! Native print onboarding preserves engine PDF generation and submits the selected settings.
+use add_writer_engine::Session;
+use add_writer_ui_egui::control::handle;
+use add_writer_ui_egui::printing::{Feedback, Printer};
+use add_writer_ui_egui::{Services, WordApp};
 use craft::automation::control::{ControlRequest, Reply};
 use craft::host::InlineJobs;
 use craft::print;
@@ -6,10 +10,6 @@ use craft::print::spool::{Pending, Spool, SpoolBackend};
 use serde_json::json;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
-use add_writer_engine::Session;
-use add_writer_ui_egui::control::handle;
-use add_writer_ui_egui::printing::{Feedback, Printer};
-use add_writer_ui_egui::{Services, WordApp};
 
 /// What the status bar says, as `ui.inspect` reports it; empty once the message has expired.
 fn status_text(app: &mut WordApp) -> String {

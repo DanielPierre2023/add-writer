@@ -54,9 +54,9 @@ pub mod user_templates;
 pub mod view;
 pub mod wordart;
 
-use serde_json::{Value, json};
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Pos, Revision, RevisionKind, StoryRef};
+use serde_json::{Value, json};
 
 use crate::{CmdError, CmdResult, Registry, Session};
 

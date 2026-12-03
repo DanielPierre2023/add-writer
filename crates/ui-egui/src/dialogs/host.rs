@@ -6,6 +6,7 @@
 //! and `settle` after it, once per window pass. `settle` is where a dialog's finished result is taken, so no
 //! answer is inferred from side effects.
 
+use add_writer_doc::props::Rgb;
 use craft::color_ui::ui::{ColorPickerDialog, ColorPickerTab};
 use craft::ui::contract::Bind;
 use craft::ui::dialog::{ChildDialog, DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id};
@@ -16,7 +17,6 @@ use egui::{Context, Ui};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
-use add_writer_doc::props::Rgb;
 
 use super::dialogs_insert::symbol::{SymbolDialog, SymbolPick, SymbolRequest};
 use super::font::{FontForm, FontRequest};
@@ -721,12 +721,12 @@ pub(crate) mod testing {
 
 #[cfg(test)]
 mod tests {
+    use add_writer_engine::Session;
     use craft::ui::contract::Show as _;
     use craft::ui::sections::DialogRole;
     use egui_kittest::kittest::Queryable;
     use serde::Deserialize;
     use serde_json::json;
-    use add_writer_engine::Session;
 
     use super::*;
 

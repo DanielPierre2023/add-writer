@@ -1,5 +1,6 @@
 use std::sync::LazyLock;
 
+use add_writer_render::icon_lib::{self, Category};
 use craft::ui::choice::{Checkbox, Radio, RadioGroup};
 use craft::ui::contract::{Bind, FieldLayout, Props as _, Show as _, ShowContainer as _, SideLabel};
 use craft::ui::dialog::{DialogId, DialogResult, DialogStack, FieldRefusal, StackDialog, dialog_id};
@@ -11,7 +12,6 @@ use craft::ui::pickers::{IconPicker, IconPickerGroup, IconPickerGroups, IconPick
 use craft::ui::primitives::{Glyph, IconSpec};
 use craft::ui::runtime::env::{Env, Label};
 use serde::{Deserialize, Serialize};
-use add_writer_render::icon_lib::{self, Category};
 
 use super::host::{Asks, DialogHooks, Settle, WordForm, open_form, open_with};
 use super::{Value, WordApp};

@@ -1,8 +1,8 @@
 //! Undo, clipboard, find & replace, Go To, Format Painter.
 
-use serde_json::{Value, json};
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::{Path, Pos, StoryRef};
+use serde_json::{Value, json};
 
 use super::{delete_selection, find_pattern, pos_json, sel_result};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};

@@ -1,6 +1,6 @@
-use serde::{Deserialize, Serialize};
 use add_writer_doc::props::CharProps;
 use add_writer_doc::{Document, Path, Pos, StoryRef, Table};
+use serde::{Deserialize, Serialize};
 
 /// A selection: anchor (where it started) and focus (where the caret is).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]

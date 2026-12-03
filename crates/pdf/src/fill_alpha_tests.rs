@@ -1,13 +1,13 @@
 use super::*;
+use add_writer_doc::effects::ShapeEffects;
+use add_writer_doc::freeform::{FreePath, Freeform};
+use add_writer_doc::para::{Anchor, Float, InlineObject, ShapeKind, Wrap};
+use add_writer_doc::{CharProps, Document, Paragraph, para_block};
 use hayro_interpret::font::Glyph;
 use hayro_interpret::{
     BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask, interpret_page,
 };
 use kurbo::Shape;
-use add_writer_doc::effects::ShapeEffects;
-use add_writer_doc::freeform::{FreePath, Freeform};
-use add_writer_doc::para::{Anchor, Float, InlineObject, ShapeKind, Wrap};
-use add_writer_doc::{CharProps, Document, Paragraph, para_block};
 
 const ALPHA_TOLERANCE: f32 = 0.015;
 const RED: add_writer_doc::Rgb = add_writer_doc::Rgb(255, 0, 0);

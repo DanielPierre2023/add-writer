@@ -15,8 +15,8 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
-use serde_json::{Value, json};
 use add_writer_doc::{Document, Path, Pos, StoryRef};
+use serde_json::{Value, json};
 
 use crate::doc_state::Selection;
 use crate::{CmdError, CmdResult, CommandSpec, Session, p};
@@ -393,8 +393,8 @@ pub(crate) fn before_command(s: &mut Session, id: &str, mutates: bool) -> Result
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::PathBuf;
     use add_writer_layout::ViewMode;
+    use std::path::PathBuf;
 
     const SAMPLE: &str = "# Title\n\nFirst paragraph.\n\n## Second\n\n- one\n- two\n\nLast **bold** paragraph.\n";
 

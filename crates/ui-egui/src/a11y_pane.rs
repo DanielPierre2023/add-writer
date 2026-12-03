@@ -4,6 +4,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use add_writer_doc::Pos;
 use craft::theme::variant::Tone;
 use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, CollectionEvent, Show as _, ShowCollection as _, ShowContainer as _, WordSetCx as _};
@@ -13,7 +14,6 @@ use craft::ui::notices::Notice;
 use craft::ui::text::{AltText, AltTextField, TextField};
 use egui::Ui;
 use serde_json::{Value, json};
-use add_writer_doc::Pos;
 
 use crate::WordApp;
 

@@ -869,8 +869,8 @@ fn stroked_segments(bytes: &[u8]) -> Vec<(kurbo::Point, kurbo::Point, f64)> {
 fn rounded_rectangle_corners_follow_their_radius() {
     // `roundRect` with its own `adj`: Word's address boxes use small corners (adj 3565: 3.6% of
     // the shorter side), which were drawn at 16%.
-    use kurbo::Shape;
     use add_writer_doc::para::{Anchor, Float, ShapeKind, Wrap};
+    use kurbo::Shape;
     let doc = |corner: Option<u32>| {
         let float = Float { wrap: Wrap::InFrontOfText, h_rel: Anchor::Page, v_rel: Anchor::Page, x: 72.0, y: 200.0, ..Default::default() };
         let shape = InlineObject::Shape {

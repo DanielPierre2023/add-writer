@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
-use serde_json::json;
 use add_writer_doc::edit::Fragment;
 use add_writer_doc::{Block, Cell, Document, Paragraph, Path, Pos, StoryRef, Table, para_block};
+use serde_json::json;
 
 use crate::cmd::table::cell_text;
 use crate::{Selection, Session};

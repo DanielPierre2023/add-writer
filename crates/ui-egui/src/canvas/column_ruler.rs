@@ -3,9 +3,9 @@
 //! and spacing, through `layout.columns`. As in Word for Mac, the space has no grip of its own
 //! in the middle: only its edges drag.
 
-use serde_json::Value;
 use add_writer_doc::section::SectionProps;
 use add_writer_doc::{Pos, StoryRef};
+use serde_json::Value;
 
 use craft::text::ui::ruler::GapEdge;
 

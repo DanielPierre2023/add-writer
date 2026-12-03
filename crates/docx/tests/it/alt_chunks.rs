@@ -406,7 +406,8 @@ fn inner_with_dropped_pictures(n: usize, external: bool) -> Vec<u8> {
 /// A picture the chunk's own reader dropped is the file's too (#6005), named by the chunk part.
 #[test]
 fn a_picture_dropped_inside_a_chunk_is_recorded_against_the_chunk() {
-    for (external, reason) in [(false, add_writer_doc::MissingPictureReason::MissingPart), (true, add_writer_doc::MissingPictureReason::ExternalTarget)]
+    for (external, reason) in
+        [(false, add_writer_doc::MissingPictureReason::MissingPart), (true, add_writer_doc::MissingPictureReason::ExternalTarget)]
     {
         let inner = inner_with_dropped_picture(external);
         let bytes = package(&format!("{}{CHUNK}", p("Before")), Some(("docx", DOCX_MAIN, &inner)));

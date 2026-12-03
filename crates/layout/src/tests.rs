@@ -1744,7 +1744,11 @@ fn ptab_doc(before: &str, after: &str, ptab: InlineObject, indents: (f32, f32)) 
     d
 }
 
-fn ptab(align: add_writer_doc::para::PTabAlign, relative_to: add_writer_doc::para::PTabBase, leader: add_writer_doc::props::TabLeader) -> InlineObject {
+fn ptab(
+    align: add_writer_doc::para::PTabAlign,
+    relative_to: add_writer_doc::para::PTabBase,
+    leader: add_writer_doc::props::TabLeader,
+) -> InlineObject {
     InlineObject::PositionalTab { align, relative_to, leader }
 }
 
@@ -2054,7 +2058,8 @@ fn a_none_format_label_shows_its_text_and_tabs_to_the_indent() {
                 (l.indent, l.hanging) = (indent, hanging);
             }
         }
-        d.format_paragraphs(&Pos::body(0, 0), &Pos::body(0, 1), &|p| p.numbering = Some(add_writer_doc::props::NumRef { num: id, level: 0 })).unwrap();
+        d.format_paragraphs(&Pos::body(0, 0), &Pos::body(0, 1), &|p| p.numbering = Some(add_writer_doc::props::NumRef { num: id, level: 0 }))
+            .unwrap();
         let l = lay(&d);
         assert_eq!(labels(&l), [text]);
         let x = l.caret(&Pos::body(0, 0)).unwrap().x;
@@ -2790,7 +2795,8 @@ fn bullet_first_line(label_font: Option<&str>) -> (f32, f32, f32, f32) {
                 l.chr.font = Some(label_font.into());
             }
         }
-        d.format_paragraphs(&Pos::body(0, 0), &Pos::body(0, 0), &|p| p.numbering = Some(add_writer_doc::props::NumRef { num: id, level: 0 })).unwrap();
+        d.format_paragraphs(&Pos::body(0, 0), &Pos::body(0, 0), &|p| p.numbering = Some(add_writer_doc::props::NumRef { num: id, level: 0 }))
+            .unwrap();
     }
     let l = lay(&d);
     let Some(Placed::Lines { para, .. }) = l.pages[0].items.iter().find(|i| matches!(i, Placed::Lines { .. })) else { panic!("no text") };
@@ -4884,12 +4890,12 @@ fn in_triangle(p: (f32, f32), t: [(f32, f32); 3]) -> bool {
 #[test]
 fn freeform_arrow_end_draws_at_the_last_point() {
     crate::test_fonts();
-    use std::sync::Arc;
     use add_writer_doc::connector::ShapeExtra;
     use add_writer_doc::freeform::{FreePath, Freeform};
     use add_writer_doc::graphic::PathSeg;
     use add_writer_doc::para::{Float, ShapeKind};
     use add_writer_doc::props::Rgb;
+    use std::sync::Arc;
 
     let shape = InlineObject::Shape {
         kind: ShapeKind::Freeform,
@@ -6443,8 +6449,10 @@ fn text_box(d: &mut Document, at: usize, text: &str, w: f32, h: f32, float: add_
 }
 
 fn text_box_at(d: &mut Document, pos: &Pos, text: &str, w: f32, h: f32, float: add_writer_doc::para::Float) -> u32 {
-    let id =
-        d.add_part(add_writer_doc::PartKind::TextBox, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))]);
+    let id = d.add_part(
+        add_writer_doc::PartKind::TextBox,
+        vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))],
+    );
     let shape = InlineObject::Shape {
         kind: add_writer_doc::para::ShapeKind::TextBox,
         w,
@@ -6804,8 +6812,10 @@ fn ink_end(pl: &ParaLayout, ln: &para::Line) -> f32 {
 }
 
 fn footnote(d: &mut Document, pos: &Pos, text: &str) -> u32 {
-    let id =
-        d.add_part(add_writer_doc::PartKind::Footnote, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))]);
+    let id = d.add_part(
+        add_writer_doc::PartKind::Footnote,
+        vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))],
+    );
     d.insert_object(pos, InlineObject::NoteRef { kind: add_writer_doc::para::NoteKind::Footnote, id, custom: String::new() }, &Default::default())
         .unwrap();
     id
@@ -6828,16 +6838,20 @@ fn text_boxes_show_in_headers_footers_cells_and_notes() {
     crate::test_fonts();
     let mut d = Document::from_text(&"Body paragraph.\n".repeat(4));
     // Header: an inline box and a box placed on the page.
-    let hid =
-        d.add_part(add_writer_doc::PartKind::Header, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Head", Default::default()))]);
+    let hid = d.add_part(
+        add_writer_doc::PartKind::Header,
+        vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Head", Default::default()))],
+    );
     d.last_section.headers.default = Some(hid);
     let e = d.end_of(StoryRef::Part(hid));
     let inline = text_box_at(&mut d, &e, "Inline in header", 100.0, 30.0, Default::default());
     let e = d.end_of(StoryRef::Part(hid));
     let placed = text_box_at(&mut d, &e, "On the page", 100.0, 40.0, page_float(400.0, 20.0));
     // Footer: a box placed on the page (the footer is laid out twice to find it).
-    let fid =
-        d.add_part(add_writer_doc::PartKind::Footer, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Foot", Default::default()))]);
+    let fid = d.add_part(
+        add_writer_doc::PartKind::Footer,
+        vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Foot", Default::default()))],
+    );
     d.last_section.footers.default = Some(fid);
     let e = d.end_of(StoryRef::Part(fid));
     let in_footer = text_box_at(&mut d, &e, "Footer box", 100.0, 30.0, page_float(300.0, 740.0));
@@ -6947,8 +6961,10 @@ fn many_text_boxes_and_a_header_box_all_show() {
         d.split_paragraph(&end).unwrap();
     }
     let ids: Vec<u32> = (0..400).map(|k| text_box_at(&mut d, &Pos::body(k, 0), &format!("Box {k}"), 100.0, 30.0, Default::default())).collect();
-    let hid =
-        d.add_part(add_writer_doc::PartKind::Header, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Head", Default::default()))]);
+    let hid = d.add_part(
+        add_writer_doc::PartKind::Header,
+        vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text("Head", Default::default()))],
+    );
     d.last_section.headers.default = Some(hid);
     let e = d.end_of(StoryRef::Part(hid));
     let in_header = text_box_at(&mut d, &e, "Header box", 100.0, 30.0, Default::default());
@@ -8764,8 +8780,8 @@ fn header_cell_float_placed_on_the_page() {
         let tail = add_writer_doc::Paragraph { props: cp.props.clone(), ..Default::default() };
         cp.insert_object(0, rect_shape(360.0, 288.0, wm(outside_cell)), &Default::default()).unwrap();
         t.rows[0].cells[1].blocks = vec![add_writer_doc::para_block(cp)];
-        let id =
-            d.add_part(add_writer_doc::PartKind::Header, vec![std::sync::Arc::new(add_writer_doc::Block::Table(t)), add_writer_doc::para_block(tail)]);
+        let id = d
+            .add_part(add_writer_doc::PartKind::Header, vec![std::sync::Arc::new(add_writer_doc::Block::Table(t)), add_writer_doc::para_block(tail)]);
         d.last_section.headers.default = Some(id);
     };
     header(&mut d, true);
@@ -11221,8 +11237,12 @@ fn line_spans(l: &DocLayout) -> Vec<(f32, f32, f32, f32)> {
 /// A shape floating at the column's top-left with `wrap`, beside a long paragraph.
 fn wrapped_shape_doc(kind: add_writer_doc::para::ShapeKind, w: f32, h: f32, float: add_writer_doc::para::Float) -> Document {
     let mut d = Document::from_text(&"Words flow around the shape here. ".repeat(40));
-    let float =
-        add_writer_doc::para::Float { h_rel: add_writer_doc::para::Anchor::Column, v_rel: add_writer_doc::para::Anchor::Paragraph, dist: 9.0, ..float };
+    let float = add_writer_doc::para::Float {
+        h_rel: add_writer_doc::para::Anchor::Column,
+        v_rel: add_writer_doc::para::Anchor::Paragraph,
+        dist: 9.0,
+        ..float
+    };
     let shape = InlineObject::Shape {
         kind,
         w,
@@ -13916,10 +13936,10 @@ fn space_after_stays_clear_before_a_numbered_paragraph_without_a_label() {
 /// gradients out from their focus to the farthest corner, transparency as opacity.
 #[test]
 fn shape_fills_paint_their_frame() {
-    use display::{Paint, paint_for};
-    use std::sync::Arc;
     use add_writer_doc::fill::{Gradient, GradientFlip, GradientKind, PathShape};
     use add_writer_doc::wordart::GradStop;
+    use display::{Paint, paint_for};
+    use std::sync::Arc;
     let frame = Rect::new(10.0, 20.0, 100.0, 50.0);
     let stops = vec![GradStop { pos: 0.0, color: Rgb::BLACK, transparency: 0.0 }, GradStop { pos: 100.0, color: Rgb::WHITE, transparency: 40.0 }];
     let grad = |kind| Fill::Gradient(Arc::new(Gradient { stops: stops.clone(), kind, tile: None, rot_with_shape: true, flip: GradientFlip::None }));
@@ -15341,9 +15361,9 @@ fn float_font_keeps_line_height() {
 fn ink_member_of_a_group_draws_its_fallback_picture() {
     crate::test_fonts();
     use crate::display::Draw;
-    use std::sync::Arc;
     use add_writer_doc::graphic::{Graphic, GraphicItem, GraphicKind};
     use add_writer_doc::para::{Float, GroupChild};
+    use std::sync::Arc;
     let items = vec![GraphicItem::Image { rect: [0.0, 0.0, 60.0, 30.0], media: "preview".into() }];
     let ink = InlineObject::Graphic {
         w: 60.0,
@@ -17470,8 +17490,10 @@ fn header_boundary_obstacle() {
         header_table.rows[0].props.height = Some(FLOAT_HEIGHT);
         header_table.rows[0].props.height_rule = HeightRule::Exact;
         header_table.props.float = Some(TableFloat { h_rel: Anchor::Page, v_rel: Anchor::Margin, x: 300.0, y: -20.0, ..Default::default() });
-        let id = doc
-            .add_part(add_writer_doc::PartKind::Header, vec![add_writer_doc::para_block(boundary_header_para()), Arc::new(Block::Table(header_table))]);
+        let id = doc.add_part(
+            add_writer_doc::PartKind::Header,
+            vec![add_writer_doc::para_block(boundary_header_para()), Arc::new(Block::Table(header_table))],
+        );
         doc.last_section.headers.default = Some(id);
         let target = lay(&doc).pages[0].body.y - 20.0;
         let mut body_table = Table::new(1, 1, 40.0);
@@ -17724,8 +17746,8 @@ fn header_text_covers_the_whole_width_of_a_wrapped_first_line() {
     let text = "Header words that wrap across the whole line and carry on over several lines of the header \
         paragraph so there are three lines here and the last one is cut short by the float beside it";
     let mut d = Document::new();
-    let id =
-        d.add_part(add_writer_doc::PartKind::Header, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))]);
+    let id = d
+        .add_part(add_writer_doc::PartKind::Header, vec![add_writer_doc::para_block(add_writer_doc::Paragraph::with_text(text, Default::default()))]);
     d.last_section.headers.default = Some(id);
     let at = |off| Pos::new(add_writer_doc::StoryRef::Part(id), add_writer_doc::Path(vec![0]), off);
     // The Square float narrows the lines below the first two, on the right.

@@ -209,10 +209,10 @@ fn shape_shadow_is_cast_offset_from_the_shape() {
 /// transparent fill lets what is behind show through.
 #[test]
 fn shape_gradients_and_transparency_are_drawn() {
-    use std::sync::Arc;
     use add_writer_doc::fill::{Fill, Gradient, GradientFlip, GradientKind, PathShape};
     use add_writer_doc::para::{Float, InlineObject, Wrap};
     use add_writer_doc::wordart::GradStop;
+    use std::sync::Arc;
     let shape = |fill: Fill, x: f32| InlineObject::Shape {
         kind: ShapeKind::Rectangle,
         w: 100.0,
@@ -480,7 +480,10 @@ fn decode_budget_is_checked_from_the_header() {
     // 16-bit RGBA decodes to 8 bytes a pixel, alive with its RGBA8 copy: 12 bytes a pixel.
     let img16 = image::ImageBuffer::<image::Rgba<u16>, _>::from_fn(16, 8, |x, y| image::Rgba([x as u16 * 999, y as u16, 9, 65535]));
     let wide = add_writer_geom::picture::encode_format(&image::DynamicImage::ImageRgba16(img16).clone(), image::ImageFormat::Png).unwrap();
-    assert!(decode_pixmap_within(&wide, add_writer_doc::picfx::PicFx::default(), 1024).is_none(), "two RGBA8 buffers' worth is not enough for RGBA16");
+    assert!(
+        decode_pixmap_within(&wide, add_writer_doc::picfx::PicFx::default(), 1024).is_none(),
+        "two RGBA8 buffers' worth is not enough for RGBA16"
+    );
     assert!(decode_pixmap_within(&wide, add_writer_doc::picfx::PicFx::default(), 1536).is_some());
     // A header (valid CRC) claiming 60000x60000 with no pixel data reads fine, then the budget refuses it.
     let hdr = ihdr_only_png(60_000, 60_000);

@@ -1,3 +1,4 @@
+use add_writer_doc::Block;
 use craft::behavior::Mixed;
 use craft::ui::buttons::Button;
 use craft::ui::choice::Checkbox;
@@ -11,7 +12,6 @@ use craft::ui::runtime::env::Label;
 use craft::ui::text::TextField;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use add_writer_doc::Block;
 
 use super::labels::{BUILT_IN_LABELS, NUMBER_FORMATS, SEPARATORS, own_labels};
 use crate::WordApp;

@@ -11,6 +11,9 @@
 //! the drag. The press slot keeps the engine target the press began on, never a part index (the indices are only
 //! valid in one pass); the index kept beside it only names the held press's own part again.
 
+use add_writer_engine::cmd::table_mouse::{self, InsertMark, Spot, Target};
+use add_writer_engine::cmd::table_resize::{Edge, ResizeTarget};
+use add_writer_layout::DocLayout;
 use craft::behavior::{Cursor, CursorIcon, HitLevel, HitPriority, Metrics, PaintedCursor, PartKey, PointerButton, PressPhase, PressStart, Sense};
 use craft::keymap::Mods;
 use craft::pages::ui::{PageBody, PlacedPage};
@@ -19,9 +22,6 @@ use craft::ui::primitives::{Draw, PaintShape, StrokeWidth};
 use craft::ui::style::{ComponentStyle, StyleColor, StyleCx};
 use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, vec2};
 use serde_json::json;
-use add_writer_engine::cmd::table_mouse::{self, InsertMark, Spot, Target};
-use add_writer_engine::cmd::table_resize::{Edge, ResizeTarget};
-use add_writer_layout::DocLayout;
 
 use crate::WordApp;
 use crate::table_resize::{REACH_PX, page_at, page_point, reach_on, screen_area, screen_of};

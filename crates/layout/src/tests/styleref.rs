@@ -129,7 +129,8 @@ fn a_none_level_heading_s_number_has_no_text_and_no_trailing_period() {
         let mut d = doc(CHAPTERS, codes);
         let num = Arc::make_mut(&mut d.numbering).add_list(ListKind::Numbered);
         if let Some(n) = Arc::make_mut(&mut d.numbering).nums.iter_mut().find(|n| n.id == num) {
-            let level = add_writer_doc::numbering::Level { format: add_writer_doc::section::NumFormat::None, text: text.into(), ..Default::default() };
+            let level =
+                add_writer_doc::numbering::Level { format: add_writer_doc::section::NumFormat::None, text: text.into(), ..Default::default() };
             n.level_overrides = vec![(1, level)];
         }
         for (i, lvl) in [(0, 0u8), (2, 0), (5, 0), (6, 1)] {
@@ -293,7 +294,10 @@ fn field_drawn(d: &Document, opts: &LayoutOptions) -> Vec<String> {
             let cl = &para.clusters[*k];
             // A fallback face's glyphs share the cluster, so a glyph is matched in every face.
             let gids = |ch: char| -> Vec<Option<u32>> {
-                para.styles.iter().map(|st| add_writer_fonts::shape_run(&st.face, &ch.to_string(), &[], |c| c, false).first().map(|g| g.gid)).collect()
+                para.styles
+                    .iter()
+                    .map(|st| add_writer_fonts::shape_run(&st.face, &ch.to_string(), &[], |c| c, false).first().map(|g| g.gid))
+                    .collect()
             };
             let glyphs = &para.glyphs[cl.g0 as usize..cl.g1 as usize];
             let mut drawn: Vec<(f32, char)> = glyphs

@@ -1,6 +1,6 @@
 use super::*;
-use serde_json::json;
 use add_writer_doc::props::Align;
+use serde_json::json;
 
 fn table_session(rows: usize, cols: usize) -> Session {
     let mut s = Session::new(Document::new());

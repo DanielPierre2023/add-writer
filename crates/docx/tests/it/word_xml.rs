@@ -1,11 +1,11 @@
 //! Word XML files (#548): Flat OPC (Word XML Document) and Word 2003 XML, from hand-written
 //! samples (never files produced by Word).
 
-use base64::Engine as _;
 use add_writer_doc::props::Align;
 use add_writer_doc::section::NumFormat;
 use add_writer_doc::{Block, Document, InlineObject, Paragraph};
 use add_writer_docx::{DocxError, XmlKind, read_xml, sniff_xml};
+use base64::Engine as _;
 
 fn paras(doc: &Document) -> Vec<&Paragraph> {
     doc.body.iter().filter_map(|b| b.as_para()).collect()

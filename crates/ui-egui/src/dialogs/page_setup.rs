@@ -1,9 +1,9 @@
+use add_writer_doc::section::{DocGridType, PageVAlign};
 use craft::pages::ui::PageSetupDialog;
 use craft::pages::{DocumentGrid, GridKind, MAX_GRID_COUNT, Margins, Orientation, PageSetup, PageVerticalAlign};
 use craft::ui::contract::Bind;
 use craft::ui::dialog::{DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id};
 use craft::ui::runtime::env::{Label, UnitKind};
-use add_writer_doc::section::{DocGridType, PageVAlign};
 
 use super::host::{DialogHooks, Settle, open_with, run_as_one_step};
 use super::{Value, WordApp};

@@ -2,8 +2,8 @@
 //! Switch semantics: Microsoft MS-OI29500, Part 1 Section 17.16.5.51 (REF).
 //! All OOXML packages and document text are constructed in memory; no external documents.
 
-use serde_json::json;
 use add_writer_doc::{InlineObject, StoryRef};
+use serde_json::json;
 
 const W: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships""#;
 
