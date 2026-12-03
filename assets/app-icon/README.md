@@ -1,39 +1,45 @@
-# WordCraft app icon
+# ADD Writer app icon
 
-A **page and pen**: a sheet of paper with a folded corner and ruled lines, with a fountain pen
-lying across its lower right, on the app's blue field. It is drawn in the canvas palette the app's
-own artwork uses (`#3b5bdb` field, `#efe9dc` paper, `#0b0b0c` ink).
+The ADD brand mark for ADD Writer, made by ADD Individual Solutions Ltd: the letters "ADD" in white
+over a gold bar, on a rounded navy tile, in the ADD brand colours (navy `#0504AA`, gold `#E8A731`
+fading to `#C48A18`), with the app's own label, **WRITER**, in gold capitals under the bar so the
+ADD apps can be told apart in ADD Launcher. Every ADD app uses the same mark with its own label. It
+replaces WordCraft's page-and-pen icon, which is not part of this fork.
 
-`wordcraft.svg` is the canonical master: a full-bleed 512-unit tile with a rounded square
-(`rx=112`) and no border. Windows and Linux use the tile as it is; the macOS renders sit on
-Apple's grid, an 824/1024 body with a transparent margin.
+The letters ("ADD" and the label) are outlines of glyphs from **Fraunces** ExtraBold (800),
+converted to paths so no font is embedded or needed at runtime. Fraunces is Copyright 2020 The
+Fraunces Project Authors (github.com/undercasetype/Fraunces) and licensed under the SIL Open Font
+License 1.1, which allows its glyphs to be used in artwork such as logos and icons. The icon itself
+is covered by the repository's MIT OR Apache-2.0 license; the ADD name and mark are ADD Individual
+Solutions Ltd's.
+
+## Label
+
+The label is drawn from Fraunces ExtraBold outlines (overlaps removed with fontTools), cap height
+46 units, letter spacing 0.14 em, baseline at y = 374, fill `#E8A731`, centred on the glyphs'
+advance widths. A label whose advance width is over 300 units is scaled down to 300; WRITER is
+(scale 0.864). The mark ("ADD" and the bar) is moved up 44 units so the whole group stays centred
+on the tile. At 16–24 px a label is unreadable, so those sizes use the plain mark.
 
 ## Files
 
-- `wordcraft.svg`: canonical master (also the hicolor scalable icon).
-- `wordcraft-1024.png`: 1024 px full-bleed render.
-- `wordcraft-macos-512.png`: the padded macOS render (Dock, window icon; embedded by the app).
-- `wordcraft.icns`: macOS bundle icon (`CFBundleIconFile`), padded frames.
-- `wordcraft.ico`: Windows icon, 16–256 px, embedded in `wordcraft.exe` by
-  `apps/wordcraft/build.rs`.
-- `hicolor/<size>/apps/ai.storyteller.wordcraft.png` (16–512) and `hicolor/scalable/...svg`:
-  Linux icon theme.
+- `add-writer.svg`: the master SVG with the WRITER label (512 grid, corner radius 110), also the
+  hicolor scalable icon.
+- `add-writer-small.svg`: the plain ADD mark without a label, rendered for the 16–24 px sizes.
+- `add-writer-1024.png`: 1024 px full-bleed render.
+- `add-writer-macos-512.png`: the padded macOS render on Apple's icon grid (tile body 824 of
+  1024 px); the runtime Dock and window icon, embedded by `apps/add-writer`.
+- `add-writer.icns`: macOS bundle icon (`CFBundleIconFile`), padded frames.
+- `add-writer.ico`: Windows icon, 16–256 px, embedded in `add-writer.exe` by
+  `apps/add-writer/build.rs`.
+- `hicolor/<size>/apps/com.addindividualsolutions.add-writer.png` (16–512) and
+  `hicolor/scalable/…svg`: Linux icon theme; the 256 px one is also the runtime window icon on
+  Windows and Linux, the 128 px one the update prompt's icon.
+- `add-writer-nightly.png` (256 px), `add-writer-nightly-1024.png`, `add-writer-nightly.ico`,
+  `add-writer-nightly.icns`: the Nightly channel's variants, the same artwork on a deeper navy
+  tile (`#02015C`).
 
 ## Regenerate
 
-Replace `wordcraft.svg`, then run `packaging/icons.sh`. It needs `resvg`, plus `iconutil` on macOS;
-`cargo run -p xtask -- ico` packs the Windows icon.
-
-## Nightly channel
-
-The Nightly icons keep the drawing, its alpha and the macOS padding exactly as the stable renders
-have them. Only the background contribution changes: from the app blue to the deeper Nightly
-background `#232c67`. There is no letter badge, crescent or other mark; the app and the Launcher
-name the channel in text.
-
-`packaging/nightly-icons.py` derives the four files from the committed stable renders (the `.ico`
-frames, the `.icns` slots, the 256 px hicolor render and the padded 512 px macOS master) and
-records their hashes in [`nightly-provenance.json`](nightly-provenance.json). `--check` re-derives
-them and compares. The three smallest macOS slots (16, 32 and 64 px) are box-filtered from the
-padded master; every other frame is the same size as the stable frame it comes from, so nothing is
-upscaled. The stable files are not modified.
+Edit `add-writer.svg` or `add-writer-small.svg`, then run `packaging/icons.sh`. It needs `resvg`
+and `python3`; on macOS `iconutil` writes the `.icns` files, elsewhere a Python fallback does.

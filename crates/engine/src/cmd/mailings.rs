@@ -2,10 +2,10 @@
 //! filtered and sorted; merge fields, preview, finish), envelopes and labels.
 
 use serde_json::{Value, json};
-use wordcraft_doc::para::InlineObject;
-use wordcraft_doc::props::{Align, CharProps};
-use wordcraft_doc::section::{SectionProps, SectionStart};
-use wordcraft_doc::{Block, Blocks, Document, Paragraph, Part, PartKind, Pos, StoryRef, Table, para_block};
+use add_writer_doc::para::InlineObject;
+use add_writer_doc::props::{Align, CharProps};
+use add_writer_doc::section::{SectionProps, SectionStart};
+use add_writer_doc::{Block, Blocks, Document, Paragraph, Part, PartKind, Pos, StoryRef, Table, para_block};
 
 use super::references::{field_arg, field_words, quoted};
 use super::{delete_selection, sel_result};

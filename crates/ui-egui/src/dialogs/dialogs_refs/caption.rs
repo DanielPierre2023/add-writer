@@ -11,7 +11,7 @@ use craft::ui::runtime::env::Label;
 use craft::ui::text::TextField;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use wordcraft_doc::Block;
+use add_writer_doc::Block;
 
 use super::labels::{BUILT_IN_LABELS, NUMBER_FORMATS, SEPARATORS, own_labels};
 use crate::WordApp;
@@ -45,7 +45,7 @@ impl CaptionForm {
     pub fn read(app: &WordApp) -> CaptionForm {
         let labels = own_labels(app);
         // In a table the caption is for the table, unless a picture or shape in it is selected.
-        let in_table = wordcraft_engine::cmd::objects::object_selection(&app.session).is_none()
+        let in_table = add_writer_engine::cmd::objects::object_selection(&app.session).is_none()
             && app.session.sel.focus.path.depth() > 0
             && app
                 .session

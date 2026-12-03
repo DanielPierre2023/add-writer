@@ -15,16 +15,16 @@ pub fn use_settings_dir(dir: PathBuf) -> Result<(), String> {
 }
 
 /// The app's settings folder (preferences, logs, token files): macOS
-/// `~/Library/Application Support/WordCraft`, Windows `%APPDATA%\WordCraft`, otherwise
-/// `$XDG_CONFIG_HOME/wordcraft` or `~/.config/wordcraft`.
+/// `~/Library/Application Support/ADD Writer`, Windows `%APPDATA%\ADD Writer`, otherwise
+/// `$XDG_CONFIG_HOME/add-writer` or `~/.config/add-writer`.
 /// A folder chosen by the app through [`use_settings_dir`] wins: it is a launch decision, not
-/// an environment variable a child or a wrapper might have inherited. `WORDCRAFT_PROFILE_DIR`
+/// an environment variable a child or a wrapper might have inherited. `ADD_WRITER_PROFILE_DIR`
 /// overrides the entire folder for isolated runs otherwise.
 pub fn settings_dir() -> Option<PathBuf> {
     if let Some(path) = CHOSEN.get() {
         return Some(path.clone());
     }
-    if let Some(path) = std::env::var_os("WORDCRAFT_PROFILE_DIR").filter(|p| !p.is_empty()) {
+    if let Some(path) = std::env::var_os("ADD_WRITER_PROFILE_DIR").filter(|p| !p.is_empty()) {
         return Some(PathBuf::from(path));
     }
     platform_settings_dir()
@@ -33,14 +33,14 @@ pub fn settings_dir() -> Option<PathBuf> {
 /// The platform's own folder, when nothing chose one (see [`settings_dir`]).
 fn platform_settings_dir() -> Option<PathBuf> {
     if cfg!(target_os = "macos") {
-        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/WordCraft"))
+        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/ADD Writer"))
     } else if cfg!(windows) {
-        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("WordCraft"))
+        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("ADD Writer"))
     } else {
         std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
-            .map(|c| c.join("wordcraft"))
+            .map(|c| c.join("add-writer"))
     }
 }
 
@@ -84,7 +84,7 @@ mod tests {
         assert_eq!(parse_instance_id("instance-id=a b\n"), None);
         assert_eq!(parse_instance_id("instance-id=..\n"), None);
         assert_eq!(parse_instance_id("instance-id=\n"), None);
-        assert_eq!(parse_instance_id("app=ai.storyteller.wordcraft\n"), None);
+        assert_eq!(parse_instance_id("app=com.addindividualsolutions.add-writer\n"), None);
     }
 
     #[test]
@@ -101,7 +101,7 @@ mod tests {
 
     #[test]
     fn key_file_per_instance() {
-        let dir = Path::new("/settings/wordcraft");
+        let dir = Path::new("/settings/add-writer");
         assert_eq!(key_path_for(dir, Some("1234"), 7981), dir.join("control-key.1234"));
         assert_eq!(key_path_for(dir, None, 7981), dir.join("control-key.local-7981"));
         assert_eq!(key_path_for(dir, None, 7982), dir.join("control-key.local-7982"));

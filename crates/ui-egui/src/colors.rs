@@ -22,7 +22,7 @@ use craft::ui::runtime::env::Label;
 use craft::ui::style::DataColor;
 use egui::{Color32, Ui};
 use serde_json::{Value, json};
-use wordcraft_doc::Rgb;
+use add_writer_doc::Rgb;
 
 use crate::WordApp;
 use crate::dialogs::host::{DialogHooks, Settle};
@@ -33,7 +33,7 @@ pub const RECENT_MAX: usize = 10;
 /// The dialog key More Colors… opens its dialog under, and the key of its entry in
 /// `WordApp::more_colors`. One More Colors dialog is open at a time, so one key serves every
 /// drop-down.
-const MORE_KEY: &str = "wordcraft.moreColors";
+const MORE_KEY: &str = "add-writer.moreColors";
 
 /// Cells to a row of the theme colours.
 const THEME_PER_ROW: usize = 10;
@@ -246,7 +246,7 @@ fn current_of(app: &mut WordApp, target: &Target) -> Option<Rgb> {
     let Target::Run { cmd, .. } = target else { return None };
     match cmd.as_str() {
         "format.color" => {
-            let st = wordcraft_engine::cmd::format::state(&app.session);
+            let st = add_writer_engine::cmd::format::state(&app.session);
             st.get("color").and_then(Value::as_str).and_then(parse)
         }
         _ => None,
@@ -472,8 +472,8 @@ pub fn fill_split(ui: &mut Ui, app: &mut WordApp, label: impl Into<Label>, targe
 /// The split-button icon and colour bar for the remembered highlight choice. A remembered name
 /// that is not a highlight shows as No Color.
 pub(crate) fn highlight_button_appearance(name: &str) -> (&'static str, Option<Color32>, &'static str) {
-    let highlight = wordcraft_doc::props::Highlight::from_ooxml(name);
-    let icon = if highlight == wordcraft_doc::props::Highlight::None { "highlightNoColor" } else { "highlight" };
+    let highlight = add_writer_doc::props::Highlight::from_ooxml(name);
+    let icon = if highlight == add_writer_doc::props::Highlight::None { "highlightNoColor" } else { "highlight" };
     (icon, highlight.rgb().map(color32), highlight.ooxml())
 }
 
@@ -481,8 +481,8 @@ pub(crate) fn highlight_button_appearance(name: &str) -> (&'static str, Option<C
 /// too, becomes the split button's colour, as in Word: after No Color a click on the button
 /// removes highlighting (#2105).
 fn highlight_body(ui: &mut Ui, app: &mut WordApp, cx: &mut BodyCx<'_>) -> ColorPick {
-    use wordcraft_doc::props::Highlight;
-    let in_effect = Some(wordcraft_engine::cmd::format::state(&app.session))
+    use add_writer_doc::props::Highlight;
+    let in_effect = Some(add_writer_engine::cmd::format::state(&app.session))
         .and_then(|st| st.get("highlight").and_then(Value::as_str).map(str::to_string))
         .unwrap_or_else(|| "none".into());
     let shown: Vec<(&Highlight, Rgb)> = Highlight::ALL.iter().skip(1).filter_map(|h| h.rgb().map(|c| (h, c))).collect();
@@ -677,7 +677,7 @@ pub fn color_field(ui: &mut Ui, label: &Label, value: &mut String, empty: &Color
 #[cfg(test)]
 mod tests {
     use super::*;
-    use wordcraft_engine::Session;
+    use add_writer_engine::Session;
 
     #[test]
     fn parse_accepts_hex_short_hex_and_rgb_triples() {
@@ -748,7 +748,7 @@ mod tests {
     /// first in Recent Colors.
     #[test]
     fn custom_font_color_applies_and_joins_recent_colors() {
-        let mut app = WordApp::new(Session::new(wordcraft_doc::Document::new()), crate::Services::default());
+        let mut app = WordApp::new(Session::new(add_writer_doc::Document::new()), crate::Services::default());
         let _ = app.run("document.setText", json!({"text": "Custom colour"}));
         let _ = app.run("select.all", json!({}));
         let _ = app.run("format.color", json!({"color": "112233"}));

@@ -98,7 +98,7 @@ pub(crate) fn dictionary_problem(lang: &str, unreadable: &Option<(std::path::Pat
         )),
         (None, Some(name)) => Some(crate::i18n::fmt(
             tl!(
-                "No spelling dictionary for {language} is installed, so it isn't checked. WordCraft looks for the Hunspell dictionary {name} in the WORDCRAFT_DICTIONARIES folder and in the usual system locations."
+                "No spelling dictionary for {language} is installed, so it isn't checked. ADD Writer looks for the Hunspell dictionary {name} in the ADD_WRITER_DICTIONARIES folder and in the usual system locations."
             ),
             &[("language", lang), ("name", name)],
         )),
@@ -141,7 +141,7 @@ pub enum Screen {
 }
 
 impl Screen {
-    pub fn of(v: &wordcraft_engine::ViewState) -> Self {
+    pub fn of(v: &add_writer_engine::ViewState) -> Self {
         if v.focus_mode {
             Screen::Focus
         } else if v.full_screen_view {
@@ -162,7 +162,7 @@ impl Screen {
 
     /// The shell's screen mode for the view: Focus, Immersive (Full Screen View), Full Screen With Menu
     /// Bar, else Standard.
-    pub fn mode(v: &wordcraft_engine::ViewState) -> craft::ui::shell::ScreenMode {
+    pub fn mode(v: &add_writer_engine::ViewState) -> craft::ui::shell::ScreenMode {
         use craft::ui::shell::ScreenMode;
         if v.focus_mode {
             ScreenMode::Focus
@@ -178,23 +178,23 @@ impl Screen {
 
 /// [`WordApp::cached_missing_fonts`]: the list, and the warnings by font key.
 pub type MissingFontsCache =
-    (std::sync::Arc<Vec<wordcraft_engine::cmd::font::MissingFont>>, std::sync::Arc<std::collections::HashMap<String, String>>);
+    (std::sync::Arc<Vec<add_writer_engine::cmd::font::MissingFont>>, std::sync::Arc<std::collections::HashMap<String, String>>);
 
 /// [`WordApp::missing_fonts`]: the layout the list was read from, and the list.
-pub type MissingFontsMemo = (std::sync::Weak<wordcraft_layout::DocLayout>, MissingFontsCache);
+pub type MissingFontsMemo = (std::sync::Weak<add_writer_layout::DocLayout>, MissingFontsCache);
 
 impl WordApp {
-    /// [`wordcraft_engine::cmd::font::missing_fonts`] for `layout`, and the font box's warnings
-    /// by [`font_key`](wordcraft_engine::cmd::font::font_key) (the layout-changing ones, with the
+    /// [`add_writer_engine::cmd::font::missing_fonts`] for `layout`, and the font box's warnings
+    /// by [`font_key`](add_writer_engine::cmd::font::font_key) (the layout-changing ones, with the
     /// faces drawn instead), read again only when the document is laid out again (adding or
     /// removing a font lays it out again).
-    pub fn cached_missing_fonts(&mut self, layout: &std::sync::Arc<wordcraft_layout::DocLayout>) -> MissingFontsCache {
+    pub fn cached_missing_fonts(&mut self, layout: &std::sync::Arc<add_writer_layout::DocLayout>) -> MissingFontsCache {
         if !self.missing_fonts.0.upgrade().is_some_and(|seen| std::sync::Arc::ptr_eq(&seen, layout)) {
-            let found = wordcraft_engine::cmd::font::missing_fonts(&self.session.doc, layout);
+            let found = add_writer_engine::cmd::font::missing_fonts(&self.session.doc, layout);
             let warnings = found
                 .iter()
                 .filter(|f| !f.metric_compatible)
-                .map(|f| (wordcraft_engine::cmd::font::font_key(&f.font), f.shown_as.join(", ")))
+                .map(|f| (add_writer_engine::cmd::font::font_key(&f.font), f.shown_as.join(", ")))
                 .collect();
             self.missing_fonts = (std::sync::Arc::downgrade(layout), (std::sync::Arc::new(found), std::sync::Arc::new(warnings)));
         }
@@ -208,14 +208,14 @@ impl WordApp {
     /// of a line), the substitute layout will draw it in is named instead.
     pub fn font_box_warning(&mut self, font: &str) -> Option<String> {
         let ahead = self.session.sel.is_collapsed();
-        self.font_box_warning_or(font, ahead, |doc| wordcraft_engine::cmd::font::shown_as(doc, font))
+        self.font_box_warning_or(font, ahead, |doc| add_writer_engine::cmd::font::shown_as(doc, font))
     }
 
     /// The Font dialog's font box's warning for `font`, the font OK applies: from the status
     /// bar's list, else the substitute layout will draw it in, whatever is selected, as no text
     /// may show the font yet.
     pub fn font_dialog_warning(&mut self, font: &str) -> Option<String> {
-        self.font_box_warning_or(font, true, |doc| wordcraft_engine::cmd::font::shown_as(doc, font))
+        self.font_box_warning_or(font, true, |doc| add_writer_engine::cmd::font::shown_as(doc, font))
     }
 
     /// The Font dialog's Asian text font box's warning for `font_ea` (the Latin text font being
@@ -225,15 +225,15 @@ impl WordApp {
     /// in. Whatever is selected: selected Latin text shows no East Asian font, but text typed or
     /// pasted into it would be in it.
     pub fn east_asian_font_box_warning(&mut self, font_ea: &str, font: &str) -> Option<String> {
-        let shown = wordcraft_engine::cmd::font::east_asian_shown_as(&self.session.doc, font_ea, font)?;
-        wordcraft_engine::cmd::font::warns(font_ea, &shown).then_some(shown)
+        let shown = add_writer_engine::cmd::font::east_asian_shown_as(&self.session.doc, font_ea, font)?;
+        add_writer_engine::cmd::font::warns(font_ea, &shown).then_some(shown)
     }
 
     /// The font box's warning for `font`: from the status bar's list, else, when the box shows
     /// a font to come (`ahead`), the family `unshown` says its text will be drawn in.
-    fn font_box_warning_or(&mut self, font: &str, ahead: bool, unshown: impl FnOnce(&wordcraft_doc::Document) -> Option<String>) -> Option<String> {
+    fn font_box_warning_or(&mut self, font: &str, ahead: bool, unshown: impl FnOnce(&add_writer_doc::Document) -> Option<String>) -> Option<String> {
         let layout = self.session.layout();
-        let key = wordcraft_engine::cmd::font::font_key(font);
+        let key = add_writer_engine::cmd::font::font_key(font);
         if let Some(w) = self.cached_missing_fonts(&layout).1.get(&key) {
             return Some(w.clone());
         }
@@ -241,7 +241,7 @@ impl WordApp {
         // no shown text yet, so the list can't have it: name the family it will be drawn in. A
         // ribbon box over a selection shows the selected text's font, which the list covers.
         let shown = ahead.then(|| unshown(&self.session.doc)).flatten()?;
-        wordcraft_engine::cmd::font::warns(font, &shown).then_some(shown)
+        add_writer_engine::cmd::font::warns(font, &shown).then_some(shown)
     }
 
     /// The document's counts, recomputed only when the document (or the count option) changes:
@@ -256,8 +256,8 @@ impl WordApp {
                 key,
                 StatusCounts {
                     words: self.session.word_count(),
-                    chars: wordcraft_doc::count_chars(&text),
-                    chars_no_spaces: wordcraft_doc::count_chars_no_spaces(&text),
+                    chars: add_writer_doc::count_chars(&text),
+                    chars_no_spaces: add_writer_doc::count_chars_no_spaces(&text),
                 },
             );
         }

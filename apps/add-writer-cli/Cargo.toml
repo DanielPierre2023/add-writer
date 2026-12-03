@@ -1,0 +1,30 @@
+[package]
+name = "add-writer-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "ADD Writer command line: convert, inspect, render, run commands, MCP server"
+
+[[bin]]
+name = "add-writer-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+add-writer-doc = { workspace = true }
+add-writer-engine = { workspace = true }
+add-writer-render = { workspace = true }
+add-writer-mcp = { workspace = true }
+add-writer-zotero = { workspace = true }
+add-writer-validate = { workspace = true }
+serde_json = { workspace = true }
+sys-locale = "0.3"
+
+[dev-dependencies]
+add-writer-fonts = { workspace = true }
+add-writer-geom = { workspace = true, features = ["image"] }
+image = { workspace = true }
+craft-zip = { workspace = true }

@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use wordcraft_doc::para::Wrap;
-use wordcraft_doc::props::TextDirection;
-use wordcraft_doc::{Document, Path, Pos, StoryRef};
-use wordcraft_geom::{Point, Rect};
+use add_writer_doc::para::Wrap;
+use add_writer_doc::props::TextDirection;
+use add_writer_doc::{Document, Path, Pos, StoryRef};
+use add_writer_geom::{Point, Rect};
 
 use crate::para::{PARA_MARK_WIDTH, ParaLayout, StyleRun};
 use crate::{DocLayout, Page, Placed};
@@ -64,7 +64,7 @@ pub struct ObjectHit {
     pub page: usize,
     /// Its unrotated frame; `spin` turns it about the centre.
     pub rect: Rect,
-    pub spin: wordcraft_geom::Spin,
+    pub spin: add_writer_geom::Spin,
     pub story: StoryRef,
     pub path: Path,
     pub off: usize,
@@ -1074,7 +1074,7 @@ impl DocLayout {
     }
 
     /// The equation under (x, y) on `page` and the caret position inside it nearest the point.
-    pub fn equation_hit(&self, page: usize, x: f32, y: f32, story: StoryRef) -> Option<(Pos, wordcraft_doc::math_edit::MathPos)> {
+    pub fn equation_hit(&self, page: usize, x: f32, y: f32, story: StoryRef) -> Option<(Pos, add_writer_doc::math_edit::MathPos)> {
         let p = self.pages.get(page)?;
         for l in page_lines(p, story) {
             let Some(line) = l.para.lines.get(l.li) else { continue };
@@ -1090,7 +1090,7 @@ impl DocLayout {
                 }
                 let slot = ml.hit(x - x0, base - y)?;
                 let pos = Pos { story: l.story, path: l.path.clone(), off: c.start };
-                return Some((pos, wordcraft_doc::math_edit::MathPos { path: slot.path.clone(), off: slot.off }));
+                return Some((pos, add_writer_doc::math_edit::MathPos { path: slot.path.clone(), off: slot.off }));
             }
         }
         None
@@ -1105,7 +1105,7 @@ impl DocLayout {
     pub fn cell_at(&self, page: usize, x: f32, y: f32) -> Option<(StoryRef, Path, usize, usize)> {
         let p = self.pages.get(page)?;
         p.items.iter().rev().find_map(|it| match it {
-            Placed::Cell { rect, table, row, cell, story, covered: false, .. } if rect.contains(wordcraft_geom::Point::new(x, y)) => {
+            Placed::Cell { rect, table, row, cell, story, covered: false, .. } if rect.contains(add_writer_geom::Point::new(x, y)) => {
                 Some((*story, table.clone(), *row, *cell))
             }
             _ => None,
@@ -1143,7 +1143,7 @@ mod object_index_tests {
         let footer = Pos::new(StoryRef::Part(8), Path(vec![0]), 0);
         let object = |pos: &Pos, x| Placed::Object {
             rect: Rect::new(x, 20.0, 40.0, 30.0),
-            spin: wordcraft_geom::Spin::default(),
+            spin: add_writer_geom::Spin::default(),
             story: pos.story,
             path: pos.path.clone(),
             off: pos.off,

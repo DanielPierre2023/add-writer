@@ -152,13 +152,13 @@ mod tests {
     use egui::accesskit::Role;
     use egui_kittest::kittest::{By, NodeT, Queryable};
     use serde_json::json;
-    use wordcraft_engine::Session;
+    use add_writer_engine::Session;
 
     use super::KEY;
     use crate::{Services, WordApp};
 
     fn app() -> WordApp {
-        WordApp::new(Session::new(wordcraft_doc::Document::new()), Services::default())
+        WordApp::new(Session::new(add_writer_doc::Document::new()), Services::default())
     }
 
     /// The bindings the session's overrides give `id`; `None` when the command has no override.

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <?ifndef HasCraftFontLicences ?>
+  <?define HasCraftFontLicences=0 ?>
+  <?endif?>
+  <Package Name="ADD Writer" Manufacturer="ADD Individual Solutions Ltd" Version="$(var.Version)" UpgradeCode="EBEC2D68-4F51-4B9B-9D45-2C39FF2BC96C" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="ADD Writer word processor" Manufacturer="ADD Individual Solutions Ltd" />
+    <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of ADD Writer is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AddWriterIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AddWriterIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/DanielPierre2023/add-writer" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/DanielPierre2023/add-writer" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/DanielPierre2023/add-writer/issues" />
+
+    <!-- Installer UI (#198): WixUI_Minimal is welcome + license, progress, then a finish page so
+         people can see the install worked. Its dialogs and bitmaps are WiX's own
+         (WixToolset.UI.wixext); package.ps1 builds the license RTF from LICENSE-MIT and
+         LICENSE-APACHE. The finish page offers to launch ADD Writer (ticked by default) through
+         WixShellExec (WixToolset.Util.wixext); silent installs (/qn) never show it. -->
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch ADD Writer" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#AddWriterExe]" />
+    <CustomAction Id="LaunchAddWriter" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec" Impersonate="yes" Return="ignore" />
+    <UI>
+      <ui:WixUI Id="WixUI_Minimal" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchAddWriter" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+    </UI>
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="CraftSuiteFolder" Name="ADD">
+        <Directory Id="INSTALLFOLDER" Name="ADD Writer" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="ADD Writer" Level="1">
+      <ComponentGroupRef Id="AppNotices" />
+      <?if $(var.HasCraftFontLicences) = 1 ?>
+      <ComponentGroupRef Id="CraftFontLicences" />
+      <?endif?>
+      <ComponentGroupRef Id="AddWriterFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppNotices" Directory="INSTALLFOLDER">
+      <Files Include="$(var.AppNoticesDir)\**" />
+    </ComponentGroup>
+    <?if $(var.HasCraftFontLicences) = 1 ?>
+    <ComponentGroup Id="CraftFontLicences" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DocsDir)\**" />
+    </ComponentGroup>
+    <?endif?>
+    <ComponentGroup Id="AddWriterFiles" Directory="INSTALLFOLDER">
+      <Component Id="AddWriterApp" Guid="6D9FCCDD-6F98-4446-BBAA-287946CD65F8">
+        <File Id="AddWriterExe" Source="$(var.BinDir)\add-writer.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="ADD Writer" Description="ADD Writer word processor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AddWriterIcon.ico" IconIndex="0" />
+        </File>
+
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\add-writer.exe" Value="[#AddWriterExe]" Type="string" />
+      <RegistryValue Root="HKMU" Key="Software\ADD Writer" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+      </Component>
+
+      <!-- File associations (#295). Each document type gets an ADD Writer ProgId (name, icon, open
+           command) and is listed under the extension's OpenWithProgids, so ADD Writer shows in
+           Explorer's "Open with". The Word, RTF and ODT types are also ADD Writer's Capabilities
+           (RegisteredApplications), so it appears in Settings › Default apps, where the user
+           makes it the default (File › Options › General opens that page). Nothing here sets an
+           extension's default: the installer never takes over .docx from another app. Markdown and
+           plain text are only "Open with" candidates. Removed again on uninstall. -->
+      <Component Id="AddWriterFileTypes" Guid="10D272B7-77DD-45C9-BE3D-F82E0B13E55C">
+        <RegistryValue Root="HKMU" Key="Software\RegisteredApplications" Name="ADD Writer" Value="Software\ADD Writer\Capabilities" Type="string" KeyPath="yes" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities" Name="ApplicationName" Value="ADD Writer" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities" Name="ApplicationDescription" Value="Write and design documents; open and save Word files." Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities" Name="ApplicationIcon" Value="&quot;[#AddWriterExe]&quot;,0" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe" Name="FriendlyAppName" Value="ADD Writer" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+
+        <ProgId Id="AddWriter.Document" Description="Word Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.Document\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.docx\OpenWithProgids" Name="AddWriter.Document" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".docx" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".docx" Value="AddWriter.Document" Type="string" />
+
+        <ProgId Id="AddWriter.DocumentMacroEnabled" Description="Word Macro-Enabled Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.DocumentMacroEnabled\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.docm\OpenWithProgids" Name="AddWriter.DocumentMacroEnabled" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".docm" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".docm" Value="AddWriter.DocumentMacroEnabled" Type="string" />
+
+        <ProgId Id="AddWriter.Template" Description="Word Template" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.Template\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.dotx\OpenWithProgids" Name="AddWriter.Template" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".dotx" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".dotx" Value="AddWriter.Template" Type="string" />
+
+        <ProgId Id="AddWriter.TemplateMacroEnabled" Description="Word Macro-Enabled Template" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.TemplateMacroEnabled\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.dotm\OpenWithProgids" Name="AddWriter.TemplateMacroEnabled" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".dotm" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".dotm" Value="AddWriter.TemplateMacroEnabled" Type="string" />
+
+        <ProgId Id="AddWriter.LegacyDocument" Description="Legacy Word Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.LegacyDocument\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.doc\OpenWithProgids" Name="AddWriter.LegacyDocument" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".doc" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".doc" Value="AddWriter.LegacyDocument" Type="string" />
+
+        <ProgId Id="AddWriter.LegacyTemplate" Description="Legacy Word Template" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.LegacyTemplate\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.dot\OpenWithProgids" Name="AddWriter.LegacyTemplate" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".dot" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".dot" Value="AddWriter.LegacyTemplate" Type="string" />
+
+        <ProgId Id="AddWriter.RichText" Description="Rich Text Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.RichText\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.rtf\OpenWithProgids" Name="AddWriter.RichText" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".rtf" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".rtf" Value="AddWriter.RichText" Type="string" />
+
+        <ProgId Id="AddWriter.OpenDocumentText" Description="OpenDocument Text" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.OpenDocumentText\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.odt\OpenWithProgids" Name="AddWriter.OpenDocumentText" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".odt" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\ADD Writer\Capabilities\FileAssociations" Name=".odt" Value="AddWriter.OpenDocumentText" Type="string" />
+
+        <ProgId Id="AddWriter.Markdown" Description="Markdown Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.Markdown\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.md\OpenWithProgids" Name="AddWriter.Markdown" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".md" Value="" Type="string" />
+
+        <ProgId Id="AddWriter.PlainText" Description="Text Document" Icon="AddWriterExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddWriter.PlainText\shell\open\command" Value="&quot;[#AddWriterExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.txt\OpenWithProgids" Name="AddWriter.PlainText" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-writer.exe\SupportedTypes" Name=".txt" Value="" Type="string" />
+      </Component>
+
+      <Component Id="AddWriterCli">
+        <File Id="AddWriterCliExe" Source="$(var.BinDir)\add-writer-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

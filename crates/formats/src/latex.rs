@@ -1,11 +1,11 @@
 //! LaTeX (`.tex`) import and export via `craft-latex`.
 
-use wordcraft_doc::{Document, SectionProps};
+use add_writer_doc::{Document, SectionProps};
 
 pub use craft_latex::{escape_text, latex_to_linear, linear_to_latex};
 
 pub fn import(bytes: &[u8]) -> Document {
-    wordcraft_docx::from_shared_model(craft_latex::import(bytes)).unwrap_or_default()
+    add_writer_docx::from_shared_model(craft_latex::import(bytes)).unwrap_or_default()
 }
 
 pub fn import_on(bytes: &[u8], page: &SectionProps) -> Document {
@@ -19,8 +19,13 @@ pub fn parse(text: &str) -> craft_flow::Flow {
 }
 
 pub fn export(doc: &Document) -> String {
-    match wordcraft_docx::to_shared_model(doc) {
-        Ok(shared) => craft_latex::export(&shared),
+    match add_writer_docx::to_shared_model(doc) {
+        // craft-latex's byline names WordCraft; this fork signs its exports with its own name.
+        Ok(shared) => craft_latex::export(&shared).replacen(
+            "% Written by WordCraft (https://getartcraft.com/apps/wordcraft).\n",
+            "% Written by ADD Writer (https://github.com/DanielPierre2023/add-writer).\n",
+            1,
+        ),
         Err(_) => String::new(),
     }
 }

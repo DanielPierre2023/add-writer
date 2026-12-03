@@ -1,11 +1,31 @@
-WordCraft
-Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.
-Licensed under the MIT License or the Apache License, Version 2.0, at your option
-(LICENSE-MIT, LICENSE-APACHE).
+ADD Writer
+Copyright (c) 2026 ADD Individual Solutions Ltd (modifications).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+ADD Writer is a modified version of WordCraft (https://github.com/storytold/wordcraft).
+WordCraft: Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.
+Changes by ADD Individual Solutions Ltd: renamed the product and its programs, folders and
+identifiers to ADD Writer (the .docx, .doc, .odt, .rtf and other document formats and their
+WordCraft round-trip markers are unchanged, so existing documents keep working); replaced the app
+icon with the ADD brand mark; removed the ArtCraft brand assets and community links; pointed the
+self-update and the interface catalogs (craft-i18n) at ADD's repositories; completed the Romanian
+interface translation in ADD's craft-i18n fork; replaced the build workflows. ADD Writer is not
+made or endorsed by the ArtCraft Team.
+
+Licensed under the MIT License or the Apache License, Version 2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE). Contributions are accepted under the same terms; the Apache
+License 2.0 includes an express patent licence from contributors (section 3).
+
+The ADD app icon (assets/app-icon/add-writer.svg and its renders) draws its letters from Fraunces
+ExtraBold, Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces),
+SIL Open Font License 1.1, as outlines; no font file is bundled.
+
+Trademarks
+
+Microsoft and Microsoft Word are trademarks of the Microsoft group of companies. ADD Writer, like
+WordCraft, is an independent, clean-room project. It is not affiliated with, endorsed by or derived
+from Microsoft. Those names appear only to describe compatibility. The ArtCraft name and marks
+belong to the ArtCraft Team and are not covered by the licences above. The ADD name and mark are
+ADD Individual Solutions Ltd's.
 
 Third-party material
 
@@ -21,8 +41,9 @@ list (author, source, license) is in ATTRIBUTION.md.
   Shippori Mincho), under the SIL Open Font License 1.1. Their licence texts ship with the
   packages as OFL-<family>.txt. Builds without CRAFT_FONTS_DIR do not include them.
 - Language data (craft-i18n): the word lists, dictionaries and hyphenation patterns below are embedded at build
-  time from https://github.com/storytold/craft-i18n (language-data/, CRAFT_I18N_DIR at the commit
-  in craft-i18n.rev; all official releases) by craft-proof (storytold/craft-libs). Builds without
+  time from https://github.com/DanielPierre2023/craft-i18n (ADD's fork of storytold/craft-i18n;
+  language-data/, CRAFT_I18N_DIR at the commit in craft-i18n.rev; all official releases) by
+  craft-proof (craft-libs, built from ADD's fork of storytold/craft-libs at upstream's revision). Builds without
   CRAFT_I18N_DIR do not include them.
 - English word list (craft-i18n language-data/en-us/en-us.dic) — derived from the Moby Hyphenator II list by
   Grady Ward, public domain (Project Gutenberg eBook #3204). The hyphenation patterns
