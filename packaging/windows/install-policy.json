@@ -1,7 +1,7 @@
 {
   "id": "add-writer",
   "name": "ADD Writer",
-  "upgradeCode": "075497F9-E861-45D0-9C7F-A74F8C34E6BA",
+  "upgradeCode": "EBEC2D68-4F51-4B9B-9D45-2C39FF2BC96C",
   "sources": [
     "add-writer.wxs"
   ],
