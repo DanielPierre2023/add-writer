@@ -1,4 +1,4 @@
-//! The title bar: AutoSave, the Quick Access Toolbar, the document title, search, community and account.
+//! The title bar: AutoSave, the Quick Access Toolbar, the document title, search and account.
 
 use std::cell::RefCell;
 
@@ -6,10 +6,7 @@ use craft::behavior::IconId;
 use craft::keymap::CommandRef;
 use craft::menu::RibbonMenuRequest;
 use craft::review::ui::Avatar;
-use craft::theme::variant::Tone;
-use craft::theme::{ControlSize, CustomVariant, Emphasis, RadiusStep, Tokens, Variant, VariantLook};
-use craft::ui::buttons::button::ButtonStyleKey;
-use craft::ui::buttons::icon_button::IconButtonStyleKey;
+use craft::theme::ControlSize;
 use craft::ui::buttons::{Button, IconButton};
 use craft::ui::choice::Switch;
 use craft::ui::contract::{Bind, BodyCx, Props as _, Show as _, ShowCollection as _, ShowContainer as _, TooltipSpec, Trigger};
