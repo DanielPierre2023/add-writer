@@ -10,14 +10,14 @@
 
 use std::sync::Arc;
 
+use add_writer_doc::props::VMerge;
+use add_writer_doc::props::{CellProps, CharProps, ParaProps, PropChange, RowProps, TableProps};
+use add_writer_doc::section::SectionProps;
+use add_writer_doc::styles::Style;
+use add_writer_doc::table::{Cell, Row, Table};
+use add_writer_doc::{Block, Blocks, Document, Paragraph, Path, Revision, RevisionKind, StoryRef};
 use serde::Serialize;
 use serde_json::{Value, json};
-use wordcraft_doc::props::VMerge;
-use wordcraft_doc::props::{CellProps, CharProps, ParaProps, PropChange, RowProps, TableProps};
-use wordcraft_doc::section::SectionProps;
-use wordcraft_doc::styles::Style;
-use wordcraft_doc::table::{Cell, Row, Table};
-use wordcraft_doc::{Block, Blocks, Document, Paragraph, Path, Revision, RevisionKind, StoryRef};
 
 use crate::Session;
 

@@ -64,12 +64,12 @@ pub(crate) fn apply_edits<T: Value>(app: &mut WordApp, events: EditEvents<T>, ap
 #[cfg(test)]
 mod tests {
     use super::*;
+    use add_writer_engine::Session;
     use craft::behavior::{CancelReason, EditEvent, GestureId, Mixed};
     use serde_json::json;
-    use wordcraft_engine::Session;
 
     fn app() -> WordApp {
-        WordApp::new(Session::new(wordcraft_doc::Document::from_text("Text")), crate::Services::default())
+        WordApp::new(Session::new(add_writer_doc::Document::from_text("Text")), crate::Services::default())
     }
 
     fn set_margin(app: &mut WordApp, v: Option<f64>) {

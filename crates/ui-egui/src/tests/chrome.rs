@@ -9,10 +9,7 @@ use craft::print::ui::Feedback;
 /// The title bar's search field.
 const SEARCH_NAME: &str = "Search commands and help";
 /// The title bar's community button.
-const DISCORD_TITLE_NAME: &str = "Discord";
 /// The community link of the File page's menu.
-const DISCORD_LINK_NAME: &str = "Discord community";
-
 /// What a job of the test spooler does when it runs.
 #[derive(Clone)]
 enum Reply {
@@ -210,7 +207,7 @@ fn focus_hides_the_chrome_drops_the_ribbon_and_esc_leaves() {
     assert!(h.state().canvas.focused(&h.ctx), "a click on the dropped ribbon gives the page the keyboard");
     h.event(egui::Event::Text("x".into()));
     h.run_steps(2);
-    assert!(h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body).contains("Hellox"), "typing after it reaches the page");
+    assert!(h.state().session.doc.plain_text(add_writer_doc::StoryRef::Body).contains("Hellox"), "typing after it reaches the page");
     assert!(h.state().ribbon_dropped, "typing leaves the dropped ribbon down");
     let page = crate::canvas::page_to_screen(h.state_mut(), 0, 300.0, 600.0).unwrap();
     h.event(egui::Event::PointerMoved(page));
@@ -280,25 +277,6 @@ fn focus_esc_collapses_the_selection_first_then_leaves() {
     assert!(!h.state().session.view.focus_mode, "the second Escape leaves Focus");
 }
 
-/// The Options toggle hides the community pill in the title bar; the backstage menu's
-/// Discord link hides with it — one setting, everywhere the link shows.
-///
-/// The File page fills the window in place of the title bar (`AppShell::page`, ch.C5), so the title bar's button is
-/// read in the editor window and the link on the File page.
-#[test]
-fn the_community_button_off_hides_the_backstage_discord_link_too() {
-    for show in [true, false] {
-        let mut a = app();
-        a.ui.show_discord = show;
-        let mut h = harness(a);
-        h.run_steps(2);
-        assert_eq!(h.query_by_label(DISCORD_TITLE_NAME).is_some(), show, "show {show}: the title bar's community button follows the setting");
-        h.state_mut().run("ui.backstage", json!({"value": true})).unwrap();
-        h.run_steps(2);
-        assert_eq!(h.query_by_label(DISCORD_LINK_NAME).is_some(), show, "show {show}: the File page's link honors the same setting");
-    }
-}
-
 /// #766: started with nothing to open, the app shows File › Home (the Start screen) as Word
 /// does. #1129: no document is open behind it, so Esc (or Back) shows an empty window, with
 /// no page, the ribbon greyed out but for Help, and nothing to save on close. With the setting
@@ -324,12 +302,12 @@ fn start_screen_shows_file_home_and_esc_leaves_no_document() {
     let a = h.state_mut();
     assert!(!a.ui.backstage, "Esc leaves the Start screen");
     assert!(!a.has_document(), "for an empty window, not a blank document");
-    assert_eq!(a.window_title(), "WordCraft", "the window is titled with the app alone");
+    assert_eq!(a.window_title(), "ADD Writer", "the window is titled with the app alone");
     // The ribbon's commands are off, but Help, the File tab and the settings work.
     for id in ["format.bold", "text.insert", "file.save", "file.saveAs", "file.print", "edit.paste", "insert.table", "ui.print"] {
         assert!(!enabled(&ctx, id), "{id} is off with no document");
     }
-    for id in ["file.new", "file.open", "ui.backstage", "ui.tab", "ui.discord", "file.options", "ui.theme", "ui.statusCount"] {
+    for id in ["file.new", "file.open", "ui.backstage", "ui.tab", "file.options", "ui.theme", "ui.statusCount"] {
         assert!(enabled(&ctx, id), "{id} works with no document");
     }
     assert!(!crate::chrome::qat_enabled(&ctx, a, "file.save"));
@@ -353,7 +331,7 @@ fn start_screen_shows_file_home_and_esc_leaves_no_document() {
     h.key_press(egui::Key::Enter);
     h.run_steps(2);
     let a = h.state_mut();
-    assert_eq!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).trim(), "");
+    assert_eq!(a.session.doc.plain_text(add_writer_doc::StoryRef::Body).trim(), "");
     assert!(!a.session.dirty && !a.has_document());
     assert!(a.close_requested(), "closing asks nothing");
     assert!(a.dialog_host.open_dialogs().is_empty());
@@ -384,7 +362,7 @@ fn blank_document_opens_a_document_from_the_start_screen() {
     assert_ne!(a.session.document_id(), first);
     assert!(enabled(&ctx, "format.bold"));
     a.run("text.insert", json!({"text": "Hello"})).unwrap();
-    assert_eq!(a.session.doc.plain_text(wordcraft_doc::StoryRef::Body).trim(), "Hello");
+    assert_eq!(a.session.doc.plain_text(add_writer_doc::StoryRef::Body).trim(), "Hello");
     let title = a.window_title();
     assert!(title.starts_with(&a.title_stem()), "{title}");
 }
@@ -815,7 +793,7 @@ fn alt_q_opens_search_and_typing_goes_there() {
     h.event(egui::Event::Text("bold".into()));
     h.step();
     assert_eq!(search_text(&h).as_deref(), Some("bold"), "typing goes into the search box");
-    assert_eq!(h.state().session.doc.plain_text(wordcraft_doc::StoryRef::Body), "Kilns");
+    assert_eq!(h.state().session.doc.plain_text(add_writer_doc::StoryRef::Body), "Kilns");
     h.key_press(egui::Key::Escape);
     h.step();
     h.step();

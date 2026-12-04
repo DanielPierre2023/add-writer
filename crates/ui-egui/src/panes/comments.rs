@@ -1,3 +1,4 @@
+use add_writer_doc::StoryRef;
 use craft::behavior::{EditEvent, IconId, Selection};
 use craft::review::ThreadId;
 use craft::review::ui::CommentsPanelState;
@@ -11,7 +12,6 @@ use craft::ui::sections::GroupBox;
 use craft::ui::text::TextField;
 use egui::Ui;
 use serde_json::{Value, json};
-use wordcraft_doc::StoryRef;
 
 use super::WordApp;
 

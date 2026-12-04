@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
+use add_writer_doc::{Document, SectionProps};
 use craft_mime::{Body, Part};
-use wordcraft_doc::{Document, SectionProps};
 
 /// Picture bytes one page may load, counting every `img` that names a part.
 const PICTURE_BUDGET: usize = 1 << 30;

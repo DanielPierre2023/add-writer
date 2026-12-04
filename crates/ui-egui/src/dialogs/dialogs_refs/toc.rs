@@ -1,3 +1,5 @@
+use add_writer_doc::StyleKind;
+use add_writer_engine::cmd::references::FieldCode;
 use craft::behavior::{Mixed, Selection, SelectionChange, keyed};
 use craft::ui::buttons::Button;
 use craft::ui::choice::Checkbox;
@@ -14,8 +16,6 @@ use craft::ui::text::NumberField;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use wordcraft_doc::StyleKind;
-use wordcraft_engine::cmd::references::FieldCode;
 
 use super::index::{body_field, leaders};
 use super::labels::caption_labels;
@@ -47,7 +47,7 @@ impl TocForm {
     /// The table in the document, or the defaults for a new one.
     pub fn read(app: &WordApp) -> TocForm {
         let f = body_field(app, "TOC").unwrap_or_else(|| FieldCode::parse(r#"TOC \o "1-3" \h \z \u"#));
-        let levels = f.arg('o').and_then(wordcraft_engine::cmd::references::level_range).map_or(3, |r| r.1);
+        let levels = f.arg('o').and_then(add_writer_engine::cmd::references::level_range).map_or(3, |r| r.1);
         let listed: Vec<(String, u8)> = f
             .arg('t')
             .map(|t| {
@@ -77,9 +77,9 @@ impl TocForm {
             page_numbers: !f.has('n'),
             right_align: f.arg('p').is_none_or(|p| p.contains('\t')),
             leader: match leader {
-                Some(wordcraft_doc::props::TabLeader::None) => "none",
-                Some(wordcraft_doc::props::TabLeader::Hyphen) => "hyphen",
-                Some(wordcraft_doc::props::TabLeader::Underscore) => "underscore",
+                Some(add_writer_doc::props::TabLeader::None) => "none",
+                Some(add_writer_doc::props::TabLeader::Hyphen) => "hyphen",
+                Some(add_writer_doc::props::TabLeader::Underscore) => "underscore",
                 _ => "dot",
             }
             .into(),

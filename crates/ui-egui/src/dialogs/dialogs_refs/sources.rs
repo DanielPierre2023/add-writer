@@ -8,6 +8,7 @@ use craft::ui::dialog::DialogId;
 use craft::ui::form::Field;
 use craft::ui::list::{List, ListRow};
 // PLAN: assumed FormButtons (dialogs-w5)
+use add_writer_doc::Source;
 use craft::ui::patterns::form_dialogs::{FormButtons, FormCx};
 use craft::ui::pickers::Select;
 use craft::ui::runtime::env::{Env, Label};
@@ -16,7 +17,6 @@ use craft::ui::text::TextField;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use wordcraft_doc::Source;
 
 use crate::WordApp;
 use crate::dialogs::host::{Asks, DialogHooks, Filed, FormHost, WordForm, open_form, open_form_with};
